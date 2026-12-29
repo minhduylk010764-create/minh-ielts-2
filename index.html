@@ -1,0 +1,3596 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lộ Trình Luyện Nói IELTS 4.0 → 5.5</title>
+  <!-- Firebase Compat SDK v10.14.1 (App + Cloud Firestore) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — Calm Minimalist Light UI
+       ========================================================================= */
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+
+      --teal: #0F766E;
+      --teal-hover: #115E59;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --danger-border: #FECACA;
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --radius-pill: 9999px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* =========================================================================
+       2. LAYOUT & HEADER
+       ========================================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 16px 0;
+    }
+    .header-inner.narrow { max-width: 720px; }
+    .header-inner.wizard-bar { padding-bottom: 12px; }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .header-inner.wizard-bar .header-top { margin-bottom: 0; }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 -4px;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 12px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-tab:hover { color: var(--text-primary); }
+    .nav-tab.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+      flex: 1;
+    }
+    .main-container.narrow { max-width: 720px; }
+    .main-container.wizard-wrap {
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 24px;
+      padding-bottom: 48px;
+    }
+
+    /* =========================================================================
+       3. CARDS, BANNERS & PILLS
+       ========================================================================= */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-tight { padding: 14px 16px; }
+
+    .section-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .pill-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .pill-teal .pill-dot { background: #10B981; }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber-dark); border-color: var(--amber-border); }
+    .pill-amber .pill-dot { background: var(--amber); }
+    .pill-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .pill-slate { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border); }
+
+    .banner {
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .banner-teal { background: var(--teal-soft); border: 1px solid var(--teal-border); color: var(--teal-hover); }
+    .banner-blue { background: var(--blue-soft); border: 1px solid var(--blue-border); color: #1E40AF; }
+    .banner-amber { background: var(--amber-soft); border: 1px solid var(--amber-border); color: var(--amber-dark); }
+
+    /* =========================================================================
+       4. BUTTONS, INPUTS & CONTROLS
+       ========================================================================= */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn:hover { background: var(--bg-subtle); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--teal-hover); border-color: var(--teal-hover); }
+
+    .btn-dark {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #FFFFFF;
+    }
+    .btn-dark:hover { background: #1E293B; }
+
+    .btn-danger-ghost {
+      background: transparent;
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .btn-danger-ghost:hover { background: var(--danger-soft); }
+
+    .btn-full { width: 100%; }
+    .btn-lg { min-height: 52px; font-size: 15.5px; padding: 12px 24px; }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; border-radius: var(--radius-sm); }
+
+    .btn-icon {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .btn-icon:hover { background: var(--bg-subtle); color: var(--text-primary); }
+
+    .text-link {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--teal);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .textarea { min-height: 110px; resize: vertical; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--teal); }
+
+    .field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .field-group { margin-bottom: 16px; }
+
+    .error-msg {
+      font-size: 13px;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+    }
+
+    .segment-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .segment-btn {
+      appearance: none;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .segment-btn.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* =========================================================================
+       5. LOGIN, WIZARD & READY GATE
+       ========================================================================= */
+    .login-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .wizard-progress-wrap { margin-bottom: 20px; }
+    .wizard-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    .wizard-question {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .wizard-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .week-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 14px 0 8px;
+    }
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 480px) { .week-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 480px) { .day-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .pill-btn {
+      appearance: none;
+      min-height: 44px;
+      padding: 8px 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn:hover { border-color: var(--teal); color: var(--text-primary); }
+    .pill-btn.active { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .option-grid.cols-1 { grid-template-columns: 1fr; }
+    @media (max-width: 560px) { .option-grid { grid-template-columns: 1fr; } }
+
+    .option-card {
+      appearance: none;
+      text-align: left;
+      padding: 13px 15px;
+      min-height: 54px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-family: inherit;
+    }
+    .option-card:hover { border-color: var(--border-strong); background: var(--bg-page); }
+    .option-card.active {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      box-shadow: inset 0 0 0 1px var(--teal);
+    }
+    .option-card-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .option-card.active .option-card-title { color: var(--teal-hover); }
+    .option-card-sub { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
+
+    .topic-3col-header {
+      display: grid;
+      grid-template-columns: 1fr 96px 108px 38px;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      padding: 0 2px;
+    }
+    .topic-3col-row {
+      display: grid;
+      grid-template-columns: 1fr 96px 108px 38px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 460px) {
+      .topic-3col-header { grid-template-columns: 1fr 78px 90px 36px; gap: 6px; font-size: 11px; }
+      .topic-3col-row { grid-template-columns: 1fr 78px 90px 36px; gap: 6px; }
+    }
+
+    .ready-gate {
+      text-align: center;
+      padding: 44px 24px;
+    }
+    .ready-question {
+      margin: 0 0 28px;
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .transition-card {
+      text-align: center;
+      padding: 32px 22px;
+    }
+    .transition-check {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .transition-next-box {
+      text-align: left;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 20px 0 22px;
+    }
+    .transition-next-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+    .transition-next-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 6px;
+    }
+    .transition-next-note {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       6. ACTIVE SESSION: LIVE TIMER & EXERCISE CARDS
+       ========================================================================= */
+    .timer-hero {
+      background: var(--bg-card);
+      border: 1.5px solid var(--teal);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .timer-digits {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+    .timer-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .exercise-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .exercise-card.is-done {
+      background: var(--bg-page);
+      border-color: var(--teal-border);
+    }
+    .exercise-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .check-box-btn {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-card);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-box-btn.checked {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+    .exercise-body { flex: 1; min-width: 0; }
+    .exercise-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 4px 0 4px;
+    }
+    .exercise-card.is-done .exercise-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .weak-drawer {
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .weak-chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .q-chip {
+      appearance: none;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .q-chip.is-weak {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-dark);
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       7. KPI, CHECKLIST, TEACHER TABLE & CODE BLOCK
+       ========================================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 680px) {
+      .kpi-grid, .kpi-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 12.5px; color: var(--text-muted); margin-bottom: 4px; }
+    .kpi-val { font-size: 22px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 560px) { .checklist-grid { grid-template-columns: repeat(3, 1fr); } }
+    .day-check-col {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .day-check-label { font-size: 12px; font-weight: 700; text-align: center; color: var(--text-secondary); }
+    .check-cell {
+      min-height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .check-cell.done {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal);
+    }
+
+    .group-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      flex-wrap: wrap;
+    }
+    .group-row:last-child { margin-bottom: 0; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    table.data-table th {
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .code-block {
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-height: 320px;
+      white-space: pre;
+    }
+
+    /* =========================================================================
+       8. MODAL & TOAST
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 580px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.visible { display: block; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) closeModal()">
+    <div id="modal-content" class="modal-box"></div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================
+    // CẤU HÌNH FIREBASE CHÍNH THỨC (ĐÃ GẮN SẴN CHO GITHUB PAGES)
+    // =========================================================
+    const MY_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBGrSWwPHzW9ZXeSjuJcOe-C7O9256F9I0",
+      authDomain: "speaking-learning-schedule.firebaseapp.com",
+      databaseURL: "https://speaking-learning-schedule-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "speaking-learning-schedule",
+      storageBucket: "speaking-learning-schedule.firebasestorage.app",
+      messagingSenderId: "296206427667",
+      appId: "1:296206427667:web:148e5964af9607269581e6",
+      measurementId: "G-F2CCMFEC63"
+    };
+
+    const TEACHER_PASSCODE = "2004";
+    const DEMO_DB_KEY = 'ielts_fb_demo_db_v4';
+    const SESSION_KEY = 'ielts_fb_session_v4';
+    const TEMP_FB_CONFIG_KEY = 'ielts_fb_temp_config_v4';
+
+    const FIRESTORE_RULES_SNIPPET = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /classes/{classId} {
+      allow read, write: if true;
+    }
+    match /students/{studentId} {
+      allow read, write: if true;
+    }
+    match /activity_logs/{logId} {
+      allow read, create: if true;
+    }
+  }
+}`;
+
+    // =========================================================================
+    // 1. HELPERS & DATE UTILITIES
+    // =========================================================================
+    function getTodayDateStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getOffsetDateStr(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function daysBetween(dateStrA, dateStrB) {
+      if (!dateStrA || !dateStrB) return 999;
+      const a = new Date(dateStrA + 'T00:00:00');
+      const b = new Date(dateStrB + 'T00:00:00');
+      return Math.round((b - a) / 86400000);
+    }
+
+    function slugifyName(str) {
+      return String(str || '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+        .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    }
+
+    function makeStudentId(classId, name, phone3) {
+      return `${classId}_${slugifyName(name)}_${String(phone3).trim()}`;
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function clampNum(v, min, max) {
+      const n = parseInt(v, 10);
+      return isNaN(n) ? min : Math.max(min, Math.min(max, n));
+    }
+
+    function genId(prefix) {
+      return prefix + '_' + Math.random().toString(36).slice(2, 8);
+    }
+
+    function getPartInfo(week) {
+      if (week <= 3) return { part: 1, label: 'Part 1', unit: 'Câu', maxIntact: 6, maxMerge: 5, splitTarget: 5 };
+      if (week <= 6) return { part: 3, label: 'Part 3', unit: 'Câu', maxIntact: 4, maxMerge: 4, splitTarget: 3 };
+      return { part: 2, label: 'Part 2', unit: 'Cue Card', maxIntact: 4, maxMerge: 4, splitTarget: 3 };
+    }
+
+    function formatRange(unit, start, end) {
+      return start === end ? `${unit} ${start}` : `${unit} ${start}–${end}`;
+    }
+
+    // =========================================================================
+    // 2. DEMO DATABASE (LOCALSTORAGE FALLBACK)
+    // =========================================================================
+    function createEmptyStudentState(defaultWeek) {
+      return {
+        currentWeek: defaultWeek || 1,
+        weekSetupDone: false,
+        currentDay: 1,
+        selectedSession: 1,
+        timeBudget: 30,
+        prevStatus: 'done',
+        topics: { prep: [], hw: [] },
+        setsDone: {},
+        chunkStage: {},
+        weakQuestions: {},
+        minutesByDate: {},
+        archivedWeeks: {},
+        completedTopicsLog: [],
+        activeSessionPlan: null,
+        pendingTransition: null,
+        readyGatePending: false
+      };
+    }
+
+    function buildSeedClasses() {
+      return [
+        {
+          id: 'K1',
+          name: 'K1 — Tối T2/T5',
+          whitelistEnabled: false,
+          whitelist: [],
+          weeklyTemplates: {
+            "1": {
+              prepTopics: [
+                { id: 'tp_1', title: 'Hometown', count: 6, startNum: 1 },
+                { id: 'tp_2', title: 'Study & Work', count: 3, startNum: 1 },
+                { id: 'tp_3', title: 'Daily Routine', count: 6, startNum: 1 }
+              ],
+              hwTopics: [
+                { id: 'th_1', title: 'Hobbies', count: 4, startNum: 1 }
+              ]
+            },
+            "4": {
+              prepTopics: [
+                { id: 'tp_4a', title: 'Technology & Society', count: 6, startNum: 1 },
+                { id: 'tp_4b', title: 'Online Learning', count: 5, startNum: 1 },
+                { id: 'tp_4c', title: 'Social Media', count: 4, startNum: 1 }
+              ],
+              hwTopics: [
+                { id: 'th_4a', title: 'Environment', count: 4, startNum: 1 }
+              ]
+            },
+            "7": {
+              prepTopics: [
+                { id: 'tp_7a', title: 'Describe a Person', count: 5, startNum: 1 },
+                { id: 'tp_7b', title: 'Describe a Place', count: 5, startNum: 1 },
+                { id: 'tp_7c', title: 'Describe an Event', count: 5, startNum: 1 }
+              ],
+              hwTopics: [
+                { id: 'th_7a', title: 'Describe an Object', count: 3, startNum: 1 }
+              ]
+            }
+          },
+          updatedAt: new Date().toISOString()
+        },
+        {
+          id: 'K2',
+          name: 'K2 — Sáng T7',
+          whitelistEnabled: true,
+          whitelist: [
+            { name: 'Gia Huy', phone3: '109' },
+            { name: 'Lan Chi', phone3: '774' }
+          ],
+          weeklyTemplates: {},
+          updatedAt: new Date().toISOString()
+        }
+      ];
+    }
+
+    function createInitialDemoDb() {
+      const today = getTodayDateStr();
+      const d1 = getOffsetDateStr(1);
+      const d2 = getOffsetDateStr(2);
+      const classes = buildSeedClasses();
+
+      const minhAnhState = {
+        ...createEmptyStudentState(1),
+        weekSetupDone: true,
+        currentDay: 3,
+        selectedSession: 2,
+        topics: {
+          prep: [
+            { id: 'p_ma1', title: 'Hometown', count: 6, startNum: 1 },
+            { id: 'p_ma2', title: 'Study & Work', count: 3, startNum: 1 },
+            { id: 'p_ma3', title: 'Daily Routine', count: 6, startNum: 1 }
+          ],
+          hw: [{ id: 'h_ma1', title: 'Hobbies', count: 4, startNum: 1 }]
+        },
+        setsDone: { d1_s1: true, d1_s2: true, d2_s1: true, d2_s2: true, d3_s1: true },
+        weakQuestions: { '1::prep::p_ma1::4': true, '1::prep::p_ma2::2': true },
+        minutesByDate: { [d2]: 60, [d1]: 60, [today]: 30 },
+        completedTopicsLog: [
+          { date: today, label: 'Set 1 (Sáng) · Ngày 3 · Tuần 1', mins: 30, summary: 'Study & Work (Câu 1–3), Daily Routine (Câu 1–6)' }
+        ]
+      };
+
+      const quocBaoState = {
+        ...createEmptyStudentState(1),
+        weekSetupDone: true,
+        currentDay: 2,
+        selectedSession: 2,
+        topics: {
+          prep: [
+            { id: 'p_qb1', title: 'Hometown', count: 6, startNum: 1 },
+            { id: 'p_qb2', title: 'Study & Work', count: 3, startNum: 1 }
+          ],
+          hw: [{ id: 'h_qb1', title: 'Hobbies', count: 4, startNum: 1 }]
+        },
+        setsDone: { d1_s1: true, d1_s2: true, d2_s1: true },
+        weakQuestions: { '1::prep::p_qb1::5': true },
+        minutesByDate: { [d2]: 90 },
+        completedTopicsLog: [
+          { date: d2, label: 'Set 1 (Sáng) · Ngày 2 · Tuần 1', mins: 30, summary: 'Hometown (Câu 1–6)' }
+        ]
+      };
+
+      const giaHuyState = {
+        ...createEmptyStudentState(7),
+        weekSetupDone: true,
+        currentDay: 2,
+        selectedSession: 1,
+        topics: {
+          prep: [
+            { id: 'p_gh1', title: 'Describe a Person', count: 4, startNum: 1 },
+            { id: 'p_gh2', title: 'Describe a Place', count: 3, startNum: 1 }
+          ],
+          hw: [{ id: 'h_gh1', title: 'Describe an Object', count: 3, startNum: 1 }]
+        },
+        setsDone: { d1_s1: true, d1_s2: true },
+        weakQuestions: { '7::prep::p_gh1::3': true },
+        minutesByDate: { [d1]: 60 },
+        completedTopicsLog: [
+          { date: d1, label: 'Set 2 (Tối) · Ngày 1 · Tuần 7', mins: 30, summary: 'Describe a Place (Cue Card 1–3)' }
+        ]
+      };
+
+      const students = {};
+      [
+        ['K1', 'Minh Anh', '482', minhAnhState, today],
+        ['K1', 'Quốc Bảo', '315', quocBaoState, d2],
+        ['K2', 'Gia Huy', '109', giaHuyState, d1]
+      ].forEach(([cid, name, p3, st, lastDate]) => {
+        const id = makeStudentId(cid, name, p3);
+        students[id] = computeStudentDoc({ id, classId: cid, name, phone3: p3, lastStudyDate: lastDate, state: st });
+      });
+
+      return { classes, students };
+    }
+
+    function loadDemoDb() {
+      try {
+        const raw = localStorage.getItem(DEMO_DB_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.classes) && parsed.classes.length && parsed.students) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      const init = createInitialDemoDb();
+      saveDemoDb(init);
+      return init;
+    }
+
+    function saveDemoDb(db) {
+      try { localStorage.setItem(DEMO_DB_KEY, JSON.stringify(db)); } catch (e) {}
+    }
+
+    // =========================================================================
+    // 3. FIREBASE CLOUD FIRESTORE MANAGER (WITH REAL-TIME onSnapshot)
+    // =========================================================================
+    const fb = {
+      connected: false,
+      source: 'demo', // 'hardcoded' | 'temp' | 'demo'
+      projectId: '',
+      errorText: '',
+      db: null,
+      unsubClasses: null,
+      unsubStudents: null
+    };
+
+    function getActiveFirebaseConfig() {
+      if (MY_FIREBASE_CONFIG && MY_FIREBASE_CONFIG.apiKey && MY_FIREBASE_CONFIG.projectId) {
+        return { config: MY_FIREBASE_CONFIG, source: 'hardcoded' };
+      }
+      try {
+        const raw = localStorage.getItem(TEMP_FB_CONFIG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.apiKey && parsed.projectId) {
+            return { config: parsed, source: 'temp' };
+          }
+        }
+      } catch (e) {}
+      return { config: null, source: 'demo' };
+    }
+
+    function detachFirebaseListeners() {
+      if (fb.unsubClasses) { try { fb.unsubClasses(); } catch (e) {} fb.unsubClasses = null; }
+      if (fb.unsubStudents) { try { fb.unsubStudents(); } catch (e) {} fb.unsubStudents = null; }
+    }
+
+    function initFirebaseAndListeners() {
+      detachFirebaseListeners();
+      const { config, source } = getActiveFirebaseConfig();
+
+      if (!config || typeof firebase === 'undefined') {
+        fb.connected = false;
+        fb.source = 'demo';
+        fb.projectId = '';
+        fb.errorText = '';
+        fb.db = null;
+        const demo = loadDemoDb();
+        appState.classes = demo.classes;
+        appState.studentsMap = demo.students;
+        return Promise.resolve(false);
+      }
+
+      try {
+        let app;
+        if (firebase.apps && firebase.apps.length) {
+          app = firebase.apps[0];
+        } else {
+          app = firebase.initializeApp(config);
+        }
+        fb.db = firebase.firestore(app);
+        fb.connected = true;
+        fb.source = source;
+        fb.projectId = config.projectId || '';
+        fb.errorText = '';
+
+        return new Promise((resolve) => {
+          let clsReady = false;
+          let stuReady = false;
+          const finishIfReady = () => {
+            if (clsReady && stuReady) resolve(true);
+          };
+
+          fb.unsubClasses = fb.db.collection('classes').onSnapshot((snap) => {
+            const list = [];
+            snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+            appState.classes = list;
+            if (appState.role === 'teacher' && list.length && !list.some(c => c.id === appState.teacherClassId)) {
+              appState.teacherClassId = list[0].id;
+            }
+            clsReady = true;
+            finishIfReady();
+            render();
+          }, (err) => {
+            fb.errorText = err.message || 'Lỗi quyền truy cập Firestore (classes)';
+            showToast('Lỗi kết nối Firestore (classes): Kiểm tra lại Security Rules.');
+            clsReady = true;
+            finishIfReady();
+            render();
+          });
+
+          fb.unsubStudents = fb.db.collection('students').onSnapshot((snap) => {
+            const map = {};
+            snap.forEach(doc => { map[doc.id] = { id: doc.id, ...doc.data() }; });
+            appState.studentsMap = map;
+            stuReady = true;
+            finishIfReady();
+            render();
+          }, (err) => {
+            fb.errorText = err.message || 'Lỗi quyền truy cập Firestore (students)';
+            showToast('Lỗi kết nối Firestore (students): Kiểm tra lại Security Rules.');
+            stuReady = true;
+            finishIfReady();
+            render();
+          });
+        });
+      } catch (err) {
+        fb.connected = false;
+        fb.source = 'demo';
+        fb.errorText = err.message || 'Cấu hình Firebase không hợp lệ';
+        showToast('Cấu hình Firebase không hợp lệ — đang chạy Chế độ dùng thử.');
+        const demo = loadDemoDb();
+        appState.classes = demo.classes;
+        appState.studentsMap = demo.students;
+        return Promise.resolve(false);
+      }
+    }
+
+    const storage = {
+      async saveClass(classObj) {
+        const cleanObj = { ...classObj, updatedAt: new Date().toISOString() };
+        if (fb.connected && fb.db) {
+          try {
+            await fb.db.collection('classes').doc(cleanObj.id).set(cleanObj, { merge: true });
+            return true;
+          } catch (e) {
+            showToast('Không thể lưu lớp lên Firebase: ' + (e.message || 'Lỗi mạng/Rules'));
+            return false;
+          }
+        }
+        const db = loadDemoDb();
+        const idx = db.classes.findIndex(c => c.id === cleanObj.id);
+        if (idx >= 0) db.classes[idx] = cleanObj;
+        else db.classes.push(cleanObj);
+        saveDemoDb(db);
+        appState.classes = db.classes;
+        return true;
+      },
+
+      async deleteClass(classId) {
+        if (fb.connected && fb.db) {
+          try {
+            await fb.db.collection('classes').doc(classId).delete();
+            return true;
+          } catch (e) {
+            showToast('Không thể xóa lớp trên Firebase: ' + (e.message || 'Lỗi'));
+            return false;
+          }
+        }
+        const db = loadDemoDb();
+        db.classes = db.classes.filter(c => c.id !== classId);
+        saveDemoDb(db);
+        appState.classes = db.classes;
+        return true;
+      },
+
+      async saveStudent(studentDoc, logEntry) {
+        if (fb.connected && fb.db) {
+          try {
+            await fb.db.collection('students').doc(studentDoc.id).set(studentDoc, { merge: true });
+            if (logEntry) {
+              await fb.db.collection('activity_logs').add(logEntry);
+            }
+            return true;
+          } catch (e) {
+            showToast('Lỗi đồng bộ Firebase (đã giữ tạm trên máy): ' + (e.message || 'Lỗi'));
+            return false;
+          }
+        }
+        const db = loadDemoDb();
+        db.students[studentDoc.id] = studentDoc;
+        saveDemoDb(db);
+        appState.studentsMap[studentDoc.id] = studentDoc;
+        return true;
+      }
+    };
+
+    // =========================================================================
+    // 4. APPLICATION STATE
+    // =========================================================================
+    const appState = {
+      role: null, // null | 'student' | 'teacher'
+      loginTab: 'student',
+      loginError: '',
+
+      classes: [],
+      studentsMap: {},
+
+      // Student context
+      student: null, // { id, classId, name, phone3, lastStudyDate, state }
+      studentTab: 'today', // 'today' | 'control' | 'progress' | 'guide'
+      wizardStep: 1, // 1 | 2 | 3 | 4 | 5 (Ready Gate)
+      wizardDraft: null,
+      openWeakBlocks: {},
+
+      // Teacher context
+      teacherTab: 'students', // 'students' | 'classes' | 'templates' | 'firebase'
+      teacherClassId: '',
+      teacherTemplateWeek: 1,
+      teacherSearch: ''
+    };
+
+    // =========================================================================
+    // 5. UNEVEN TOPIC CHUNKING & SPACED REPETITION ENGINE
+    // =========================================================================
+    function buildChunksForSection(week, section, topics) {
+      const info = getPartInfo(week);
+      const chunks = [];
+      let tinyBuf = [];
+      let tinySum = 0;
+
+      const flushTiny = () => {
+        if (!tinyBuf.length) return;
+        const segments = tinyBuf.map(t => ({
+          topicId: t.id,
+          title: t.title,
+          baseTitle: t.title,
+          start: t.startNum,
+          end: t.startNum + t.count - 1
+        }));
+        const id = `${section}_` + segments.map(s => `${s.topicId}_${s.start}_${s.end}`).join('__');
+        chunks.push({ id, section, total: tinySum, segments });
+        tinyBuf = [];
+        tinySum = 0;
+      };
+
+      (topics || []).forEach(raw => {
+        const count = clampNum(raw.count, 1, 25);
+        const startNum = clampNum(raw.startNum || 1, 1, 50);
+        const title = (raw.title || '').trim() || (section === 'prep' ? 'Bài trên lớp' : 'Bài về nhà');
+
+        if (count <= 2) {
+          if (tinySum + count > info.maxMerge) flushTiny();
+          tinyBuf.push({ id: raw.id, title, count, startNum });
+          tinySum += count;
+        } else if (count > info.maxIntact) {
+          flushTiny();
+          const parts = Math.ceil(count / info.splitTarget);
+          const base = Math.floor(count / parts);
+          const rem = count % parts;
+          let cursor = startNum;
+          for (let i = 0; i < parts; i++) {
+            const size = base + (i < rem ? 1 : 0);
+            const s = cursor;
+            const e = cursor + size - 1;
+            cursor = e + 1;
+            chunks.push({
+              id: `${section}_${raw.id}_${s}_${e}`,
+              section,
+              total: size,
+              segments: [{ topicId: raw.id, title: `${title} (Phần ${i + 1})`, baseTitle: title, start: s, end: e }]
+            });
+          }
+        } else {
+          flushTiny();
+          chunks.push({
+            id: `${section}_${raw.id}_${startNum}_${startNum + count - 1}`,
+            section,
+            total: count,
+            segments: [{ topicId: raw.id, title, baseTitle: title, start: startNum, end: startNum + count - 1 }]
+          });
+        }
+      });
+
+      flushTiny();
+      return chunks;
+    }
+
+    function getStudentChunks(st) {
+      const prepChunks = buildChunksForSection(st.currentWeek, 'prep', st.topics.prep);
+      const hwChunks = buildChunksForSection(st.currentWeek, 'hw', st.topics.hw);
+      return { prepChunks, hwChunks, allChunks: [...prepChunks, ...hwChunks] };
+    }
+
+    function getChunkStage(st, chunkId) {
+      return (st.chunkStage && st.chunkStage[chunkId]) || 0;
+    }
+
+    function getWeakKey(week, section, topicId, num) {
+      return `${week}::${section}::${topicId}::${num}`;
+    }
+
+    function getWeakListForTopics(week, topicsObj, weakMap) {
+      const info = getPartInfo(week);
+      const out = [];
+      ['prep', 'hw'].forEach(sec => {
+        (topicsObj[sec] || []).forEach(t => {
+          const s = clampNum(t.startNum || 1, 1, 50);
+          const c = clampNum(t.count, 1, 25);
+          for (let n = s; n < s + c; n++) {
+            const k = getWeakKey(week, sec, t.id, n);
+            if (weakMap && weakMap[k]) {
+              out.push({ key: k, week, section: sec, title: t.title, unit: info.unit, num: n });
+            }
+          }
+        });
+      });
+      return out;
+    }
+
+    function getOldWeekReview(st, day) {
+      const w = st.currentWeek;
+      if (w <= 1 || !st.archivedWeeks) return null;
+      let target = w - 1;
+      if (day >= 4 && w >= 4 && st.archivedWeeks[w - 3]) target = w - 3;
+      else if (day >= 4 && w >= 3 && st.archivedWeeks[w - 2]) target = w - 2;
+      else if (!st.archivedWeeks[target]) {
+        const keys = Object.keys(st.archivedWeeks).map(Number).filter(k => k < w).sort((a, b) => b - a);
+        if (!keys.length) return null;
+        target = keys[0];
+      }
+      const arch = st.archivedWeeks[target];
+      if (!arch) return null;
+      const info = getPartInfo(target);
+      const allTopics = [...(arch.topics.prep || []), ...(arch.topics.hw || [])].map(t => t.title).filter(Boolean);
+      const weakList = getWeakListForTopics(target, arch.topics, arch.weakQuestions);
+      return { targetWeek: target, partLabel: info.label, topics: allTopics, weakList };
+    }
+
+    function normalizeMinutes(blocks, targetMins) {
+      if (!blocks.length) return blocks;
+      const sum = blocks.reduce((a, b) => a + b.mins, 0);
+      if (sum === targetMins) return blocks;
+      const idx = blocks.findIndex(b => !b.isPastWeek);
+      const tIdx = idx >= 0 ? idx : 0;
+      if (blocks[tIdx].mins + (targetMins - sum) >= 4) {
+        blocks[tIdx].mins += (targetMins - sum);
+      } else {
+        let acc = 0;
+        blocks.forEach((b, i) => {
+          if (i === blocks.length - 1) b.mins = Math.max(3, targetMins - acc);
+          else {
+            b.mins = Math.max(4, Math.round((b.mins / sum) * targetMins));
+            acc += b.mins;
+          }
+        });
+      }
+      return blocks;
+    }
+
+    function buildSingleSetBlocks(st, day, sessionNum, targetMins) {
+      const w = st.currentWeek;
+      const info = getPartInfo(w);
+      const { prepChunks, hwChunks, allChunks } = getStudentChunks(st);
+      if (!allChunks.length) return [];
+
+      const blocks = [];
+      let rem = targetMins;
+
+      const stage0 = allChunks.filter(c => getChunkStage(st, c.id) === 0);
+      const stage1 = allChunks.filter(c => getChunkStage(st, c.id) === 1);
+      const stage2Plus = allChunks.filter(c => getChunkStage(st, c.id) >= 2);
+      const stage0Prep = prepChunks.filter(c => getChunkStage(st, c.id) === 0);
+      const stage0Hw = hwChunks.filter(c => getChunkStage(st, c.id) === 0);
+
+      const intakeEndDay = info.part === 1 ? 3 : 4;
+      const useCatchUp = st.prevStatus !== 'done' || (day >= 2 && stage1.length > 0) || (day > intakeEndDay && stage0.length > 0);
+
+      const oldRev = getOldWeekReview(st, day);
+      if (oldRev && sessionNum === 1 && !(targetMins === 15 && (stage0.length > 0 || stage1.length > 0))) {
+        const revMins = targetMins === 15 ? 5 : (day >= 5 ? 8 : 6);
+        blocks.push({
+          id: `past_${day}_${sessionNum}`,
+          isPastWeek: true,
+          tag: 'Ôn tuần trước',
+          badgeClass: 'pill-blue',
+          mins: revMins,
+          pastInfo: oldRev,
+          chunks: [],
+          targetStage: null,
+          done: false
+        });
+        rem -= revMins;
+      }
+
+      const pushBlock = (chunks, mins, tag, badgeClass, targetStage) => {
+        blocks.push({
+          id: `blk_${blocks.length}_${chunks.map(c => c.id).join('_').slice(0, 18)}`,
+          isPastWeek: false,
+          tag,
+          badgeClass,
+          mins,
+          chunks,
+          targetStage,
+          done: false
+        });
+      };
+
+      if (useCatchUp && (stage1.length > 0 || stage0.length > 0)) {
+        if (targetMins === 15) {
+          if (stage1.length > 0) pushBlock([stage1[0]], rem, 'Ôn sau ngủ', 'pill-blue', 2);
+          else pushBlock([stage0Prep[0] || stage0Hw[0]], rem, 'Học mới', 'pill-teal', 1);
+        } else if (stage1.length > 0 && stage0.length > 0) {
+          const mRev = Math.min(10, Math.floor(rem * 0.35));
+          const c0 = (sessionNum === 2 && day >= intakeEndDay && stage0Hw.length > 0) ? stage0Hw[0] : (stage0Prep[0] || stage0Hw[0]);
+          pushBlock([stage1[0]], mRev, 'Ôn sau ngủ', 'pill-blue', 2);
+          pushBlock([c0], rem - mRev, 'Học mới', 'pill-teal', 1);
+        } else if (stage1.length > 0) {
+          const c1 = stage1[0];
+          const c2 = stage1[1] || stage2Plus[0];
+          if (c2 && c2.id !== c1.id) {
+            const m1 = Math.ceil(rem * 0.55);
+            pushBlock([c1], m1, 'Ôn sau ngủ', 'pill-blue', 2);
+            const isS1 = getChunkStage(st, c2.id) === 1;
+            pushBlock([c2], rem - m1, isS1 ? 'Ôn sau ngủ' : 'Ôn lại', 'pill-blue', isS1 ? 2 : 3);
+          } else {
+            pushBlock([c1], rem, 'Ôn sau ngủ', 'pill-blue', 2);
+          }
+        } else {
+          const c0 = (sessionNum === 2 && day >= intakeEndDay && stage0Hw.length > 0) ? stage0Hw[0] : (stage0Prep[0] || stage0Hw[0]);
+          pushBlock([c0], rem, 'Học mới', 'pill-teal', 1);
+        }
+      } else if (day <= intakeEndDay && (stage0.length > 0 || stage1.length > 0)) {
+        const isHwEve = sessionNum === 2 && day === intakeEndDay && stage0Hw.length > 0;
+        const nextNew = isHwEve ? stage0Hw[0] : (stage0Prep[0] || stage0Hw[0]);
+        const nextSleep = stage1[0];
+
+        if (targetMins === 15) {
+          if (sessionNum === 1 && nextSleep) pushBlock([nextSleep], rem, 'Ôn sau ngủ', 'pill-blue', 2);
+          else if (nextNew) pushBlock([nextNew], rem, 'Học mới', 'pill-teal', 1);
+          else pushBlock([allChunks[(day + sessionNum) % allChunks.length]], rem, 'Ôn lại', 'pill-blue', 3);
+        } else if (isHwEve && nextNew) {
+          pushBlock([nextNew], rem, 'Học mới', 'pill-teal', 1);
+        } else if (nextSleep && nextNew) {
+          const mSleep = Math.min(12, Math.floor(rem * 0.4));
+          pushBlock([nextSleep], mSleep, 'Ôn sau ngủ', 'pill-blue', 2);
+          pushBlock([nextNew], rem - mSleep, 'Học mới', 'pill-teal', 1);
+        } else if (nextNew) {
+          pushBlock([nextNew], rem, 'Học mới', 'pill-teal', 1);
+        } else if (nextSleep) {
+          const rev = stage2Plus[0];
+          if (rev) {
+            const m1 = Math.ceil(rem * 0.55);
+            pushBlock([nextSleep], m1, 'Ôn sau ngủ', 'pill-blue', 2);
+            pushBlock([rev], rem - m1, 'Ôn lại', 'pill-blue', 3);
+          } else {
+            pushBlock([nextSleep], rem, 'Ôn sau ngủ', 'pill-blue', 2);
+          }
+        }
+      } else {
+        if (day === 6 && sessionNum === 2) {
+          pushBlock(allChunks, rem, 'Trộn đề', 'pill-amber', 4);
+        } else {
+          const half = Math.max(1, Math.ceil(allChunks.length / 2));
+          const slice = (day === 5 && sessionNum === 1) ? allChunks.slice(0, half)
+            : (day === 5 && sessionNum === 2) ? (allChunks.slice(half).length ? allChunks.slice(half) : allChunks)
+            : allChunks;
+          const isMix = day >= 5 && info.part !== 2;
+          pushBlock(slice, rem, isMix ? 'Trộn đề' : 'Ôn lại', isMix ? 'pill-amber' : 'pill-blue', isMix ? 4 : 3);
+        }
+      }
+
+      return normalizeMinutes(blocks, targetMins);
+    }
+
+    function generateActiveSessionPlan(st) {
+      const sets = {};
+      if (st.timeBudget === 60) {
+        sets[1] = { mins: 30, blocks: buildSingleSetBlocks(st, st.currentDay, 1, 30), completed: false };
+        sets[2] = { mins: 30, blocks: buildSingleSetBlocks(st, st.currentDay, 2, 30), completed: false };
+      } else {
+        sets[st.selectedSession] = {
+          mins: st.timeBudget,
+          blocks: buildSingleSetBlocks(st, st.currentDay, st.selectedSession, st.timeBudget),
+          completed: false
+        };
+      }
+      return {
+        date: getTodayDateStr(),
+        week: st.currentWeek,
+        day: st.currentDay,
+        timeBudget: st.timeBudget,
+        activeSet: st.timeBudget === 60 ? 1 : st.selectedSession,
+        sets
+      };
+    }
+
+    // =========================================================================
+    // 6. COUNTDOWN TIMER
+    // =========================================================================
+    const timer = {
+      sessionKey: null,
+      totalSec: 1800,
+      remSec: 1800,
+      elapsedSec: 0,
+      running: false,
+      chimeOn: true,
+      interval: null
+    };
+
+    function initTimerForSet(plan, autoStart) {
+      if (!plan) return;
+      const setObj = plan.sets[plan.activeSet];
+      if (!setObj) return;
+      const key = `${plan.date}_${plan.week}_${plan.day}_${plan.activeSet}_${setObj.mins}`;
+      if (timer.sessionKey !== key) {
+        stopTimer();
+        timer.sessionKey = key;
+        timer.totalSec = setObj.mins * 60;
+        timer.remSec = setObj.mins * 60;
+        timer.elapsedSec = 0;
+      }
+      if (autoStart && !timer.running) startTimer();
+    }
+
+    function startTimer() {
+      if (timer.running) return;
+      if (timer.remSec <= 0) timer.remSec = timer.totalSec;
+      timer.running = true;
+      timer.interval = setInterval(() => {
+        if (timer.remSec > 0) {
+          timer.remSec--;
+          timer.elapsedSec++;
+          const el = document.getElementById('live-timer-digits');
+          const elSub = document.getElementById('live-timer-elapsed');
+          if (el) el.textContent = formatClock(timer.remSec);
+          if (elSub) elSub.textContent = `Đã luyện: ${Math.floor(timer.elapsedSec / 60)} phút`;
+          if (timer.remSec === 0) {
+            stopTimer();
+            playGentleChime();
+            showToast('Hết giờ phiên luyện tập! Hãy bấm Hoàn thành phiên học để lưu tiến độ.');
+            render();
+          }
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timer.interval);
+      timer.interval = null;
+      timer.running = false;
+    }
+
+    function toggleTimer() {
+      if (timer.running) stopTimer();
+      else startTimer();
+      render();
+    }
+
+    function addOneMinute() {
+      timer.remSec += 60;
+      timer.totalSec += 60;
+      render();
+    }
+
+    function resetTimer() {
+      stopTimer();
+      timer.remSec = timer.totalSec;
+      timer.elapsedSec = 0;
+      render();
+    }
+
+    function toggleChime() {
+      timer.chimeOn = !timer.chimeOn;
+      showToast(timer.chimeOn ? 'Đã bật chuông báo hết giờ' : 'Đã tắt chuông báo');
+      render();
+    }
+
+    function formatClock(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function playGentleChime() {
+      if (!timer.chimeOn) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const now = ctx.currentTime;
+        [523.25, 659.25].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.18);
+          gain.gain.setValueAtTime(0.001, now + i * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.09, now + i * 0.18 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.18 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.18);
+          osc.stop(now + i * 0.18 + 0.6);
+        });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 7. STUDENT LOGIC, WIZARD & 2-STEP COMPLETION
+    // =========================================================================
+    function computeStudentDoc(stu) {
+      const st = stu.state;
+      const today = getTodayDateStr();
+      const info = getPartInfo(st.currentWeek);
+      const todayMinutes = (st.minutesByDate && st.minutesByDate[today]) || 0;
+
+      let weeklyMinutes = 0;
+      for (let i = 0; i < 7; i++) {
+        weeklyMinutes += (st.minutesByDate && st.minutesByDate[getOffsetDateStr(i)]) || 0;
+      }
+
+      let setsDoneCount = 0;
+      for (let d = 1; d <= 6; d++) {
+        if (st.setsDone && st.setsDone[`d${d}_s1`]) setsDoneCount++;
+        if (st.setsDone && st.setsDone[`d${d}_s2`]) setsDoneCount++;
+      }
+
+      const weakList = getWeakListForTopics(st.currentWeek, st.topics, st.weakQuestions);
+      const groupedWeak = {};
+      weakList.forEach(item => {
+        if (!groupedWeak[item.title]) groupedWeak[item.title] = [];
+        groupedWeak[item.title].push(`${item.unit} ${item.num}`);
+      });
+      const weakSummary = Object.entries(groupedWeak).map(([t, qs]) => `${t} (${qs.join(', ')})`).join('; ');
+
+      const fmtList = (arr) => (arr || []).map(t => `${t.title} (${formatRange(info.unit, t.startNum || 1, (t.startNum || 1) + t.count - 1)})`).join(', ');
+      const parts = [];
+      if (st.topics.prep && st.topics.prep.length) parts.push(`Bài trên lớp: ${fmtList(st.topics.prep)}`);
+      if (st.topics.hw && st.topics.hw.length) parts.push(`Bài về nhà: ${fmtList(st.topics.hw)}`);
+
+      return {
+        id: stu.id,
+        classId: stu.classId,
+        name: stu.name,
+        phone3: stu.phone3,
+        currentWeek: st.currentWeek,
+        weekSetupDone: !!st.weekSetupDone,
+        todayMinutes,
+        weeklyMinutes,
+        setsDoneCount,
+        lastStudyDate: todayMinutes > 0 ? today : (stu.lastStudyDate || today),
+        weakCount: weakList.length,
+        weakSummary,
+        topicsSummary: parts.join(' | '),
+        state: st,
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    async function syncStudent(logEntry) {
+      const stu = appState.student;
+      if (!stu) return;
+      const doc = computeStudentDoc(stu);
+      stu.lastStudyDate = doc.lastStudyDate;
+      appState.studentsMap[stu.id] = doc;
+      await storage.saveStudent(doc, logEntry || null);
+    }
+
+    function initWizardDraftFromState(st) {
+      appState.wizardDraft = {
+        currentWeek: st.currentWeek || 1,
+        prep: (st.topics.prep && st.topics.prep.length)
+          ? JSON.parse(JSON.stringify(st.topics.prep))
+          : [{ id: genId('p'), title: '', count: 5, startNum: 1 }],
+        hw: (st.topics.hw && st.topics.hw.length)
+          ? JSON.parse(JSON.stringify(st.topics.hw))
+          : [],
+        currentDay: st.currentDay || 1,
+        selectedSession: st.selectedSession || 1,
+        prevStatus: st.prevStatus || 'done',
+        timeBudget: st.timeBudget || 30
+      };
+      appState.wizardStep = 1;
+    }
+
+    async function handleStudentLogin(e) {
+      e.preventDefault();
+      const classId = document.getElementById('login-class').value;
+      const name = document.getElementById('login-name').value.trim();
+      const phone3 = document.getElementById('login-phone3').value.trim();
+
+      if (!classId) { appState.loginError = 'Vui lòng chọn lớp học.'; render(); return; }
+      if (!name) { appState.loginError = 'Vui lòng nhập họ và tên.'; render(); return; }
+      if (!/^\d{3}$/.test(phone3)) { appState.loginError = 'Vui lòng nhập đúng 3 số cuối SĐT (VD: 482).'; render(); return; }
+
+      const cls = appState.classes.find(c => c.id === classId);
+      if (cls && cls.whitelistEnabled) {
+        const targetSlug = slugifyName(name);
+        const found = (cls.whitelist || []).some(r => slugifyName(r.name) === targetSlug && String(r.phone3).trim() === phone3);
+        if (!found) {
+          appState.loginError = 'Tài khoản của bạn chưa có trong danh sách lớp này. Vui lòng kiểm tra lại Tên / 3 số cuối SĐT hoặc liên hệ giáo viên.';
+          render();
+          return;
+        }
+      }
+
+      appState.loginError = '';
+      const id = makeStudentId(classId, name, phone3);
+      const existing = appState.studentsMap[id];
+      let st = createEmptyStudentState(1);
+      let lastStudyDate = '';
+      if (existing && existing.state) {
+        st = { ...st, ...existing.state };
+        lastStudyDate = existing.lastStudyDate || '';
+      }
+
+      appState.role = 'student';
+      appState.student = { id, classId, name, phone3, lastStudyDate, state: st };
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ role: 'student', classId, id, name, phone3 }));
+
+      if (!st.weekSetupDone) {
+        initWizardDraftFromState(st);
+      } else {
+        appState.studentTab = 'today';
+        if (!st.activeSessionPlan) st.activeSessionPlan = generateActiveSessionPlan(st);
+      }
+
+      await syncStudent();
+      render();
+    }
+
+    function handleTeacherLogin(e) {
+      e.preventDefault();
+      const code = document.getElementById('teacher-pass').value.trim();
+      if (code !== TEACHER_PASSCODE) {
+        appState.loginError = 'Mật mã giáo viên không đúng. Vui lòng thử lại.';
+        render();
+        return;
+      }
+      appState.loginError = '';
+      appState.role = 'teacher';
+      appState.teacherTab = 'students';
+      if (!appState.teacherClassId && appState.classes.length) {
+        appState.teacherClassId = appState.classes[0].id;
+      }
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ role: 'teacher' }));
+      render();
+    }
+
+    function logout() {
+      stopTimer();
+      localStorage.removeItem(SESSION_KEY);
+      appState.role = null;
+      appState.student = null;
+      appState.loginError = '';
+      render();
+    }
+
+    function wizardLoadTeacherSample() {
+      const stu = appState.student;
+      const d = appState.wizardDraft;
+      const cls = appState.classes.find(c => c.id === stu.classId);
+      const tpl = cls && cls.weeklyTemplates && cls.weeklyTemplates[String(d.currentWeek)];
+      if (!tpl || (!tpl.prepTopics?.length && !tpl.hwTopics?.length)) {
+        showToast(`Giáo viên chưa cài đề mẫu cho Tuần ${d.currentWeek}.`);
+        return;
+      }
+      d.prep = JSON.parse(JSON.stringify(tpl.prepTopics || []));
+      d.hw = JSON.parse(JSON.stringify(tpl.hwTopics || []));
+      showToast(`Đã tải đề mẫu Tuần ${d.currentWeek} vào bản cá nhân của bạn!`);
+      render();
+    }
+
+    function wizardNext() {
+      const d = appState.wizardDraft;
+      if (appState.wizardStep === 1) {
+        appState.wizardStep = 2;
+      } else if (appState.wizardStep === 2) {
+        const validPrep = d.prep.filter(t => (t.title || '').trim() !== '');
+        if (!validPrep.length) {
+          showToast('Vui lòng nhập ít nhất 1 chủ đề bài tập trên lớp.');
+          return;
+        }
+        d.prep = validPrep;
+        appState.wizardStep = 3;
+      } else if (appState.wizardStep === 3) {
+        d.hw = d.hw.filter(t => (t.title || '').trim() !== '');
+        appState.wizardStep = 4;
+      } else if (appState.wizardStep === 4) {
+        appState.wizardStep = 5; // Clean Ready Gate
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function wizardBack() {
+      if (appState.wizardStep > 1) {
+        appState.wizardStep--;
+        render();
+      }
+    }
+
+    function wizardSkipHw() {
+      appState.wizardDraft.hw = [];
+      appState.wizardStep = 4;
+      render();
+    }
+
+    async function launchFromReadyGate() {
+      const st = appState.student.state;
+      const d = appState.wizardDraft;
+      if (d) {
+        st.currentWeek = d.currentWeek;
+        st.topics = { prep: d.prep, hw: d.hw };
+        st.currentDay = d.currentDay;
+        st.selectedSession = d.selectedSession;
+        st.prevStatus = d.prevStatus;
+        st.timeBudget = d.timeBudget;
+      }
+      st.weekSetupDone = true;
+      st.readyGatePending = false;
+      st.pendingTransition = null;
+      st.activeSessionPlan = generateActiveSessionPlan(st);
+      appState.wizardDraft = null;
+      appState.studentTab = 'today';
+      appState.openWeakBlocks = {};
+
+      initTimerForSet(st.activeSessionPlan, true);
+      await syncStudent();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function launchFromInWeekReadyGate() {
+      const st = appState.student.state;
+      st.readyGatePending = false;
+      if (!st.activeSessionPlan) st.activeSessionPlan = generateActiveSessionPlan(st);
+      initTimerForSet(st.activeSessionPlan, true);
+      syncStudent();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleBlockDone(blockId) {
+      const st = appState.student.state;
+      const plan = st.activeSessionPlan;
+      if (!plan) return;
+      const blk = plan.sets[plan.activeSet].blocks.find(b => b.id === blockId);
+      if (blk) {
+        blk.done = !blk.done;
+        syncStudent();
+        render();
+      }
+    }
+
+    function toggleWeakQuestion(key) {
+      const st = appState.student.state;
+      if (!st.weakQuestions) st.weakQuestions = {};
+      if (st.weakQuestions[key]) delete st.weakQuestions[key];
+      else st.weakQuestions[key] = true;
+      syncStudent();
+      render();
+    }
+
+    function openConfirmFinishModal() {
+      const st = appState.student.state;
+      const plan = st.activeSessionPlan;
+      if (!plan) return;
+      const setNum = plan.activeSet;
+      const setObj = plan.sets[setNum];
+      if (!setObj) return;
+
+      const setLabel = setNum === 1 ? 'Set 1 (Sáng)' : 'Set 2 (Tối)';
+      const elapsedMins = Math.round(timer.elapsedSec / 60);
+      const loggedMins = elapsedMins >= 1 ? elapsedMins : setObj.mins;
+      const totalBlocks = setObj.blocks.length;
+      const doneBlocks = setObj.blocks.filter(b => b.done).length;
+      const undoneCount = totalBlocks - doneBlocks;
+
+      openModal(`
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:12px;">
+          <h3 class="section-title" style="font-size:17.5px; margin:0;">Bạn có chắc chắn muốn hoàn thành phiên học này chưa?</h3>
+          <button type="button" class="btn-icon" onclick="closeModal()" aria-label="Đóng">&times;</button>
+        </div>
+
+        <div class="group-row" style="margin-bottom:12px;">
+          <div>
+            <div style="font-weight:700; color:var(--text-primary);">${setLabel} · Ngày ${plan.day} · Tuần ${plan.week}</div>
+            <div class="section-desc tabular">Thời lượng ghi nhận: <strong>+${loggedMins} phút</strong> · Đã tick: <strong>${doneBlocks} / ${totalBlocks} mục</strong></div>
+          </div>
+        </div>
+
+        ${undoneCount > 0 ? `
+          <div class="banner banner-amber" style="margin-bottom:16px;">
+            <div>Bạn vẫn còn <strong>${undoneCount} mục</strong> chưa đánh dấu hoàn thành, bạn có chắc vẫn muốn kết thúc phiên này không?</div>
+          </div>
+        ` : `
+          <p class="section-desc" style="margin-bottom:16px;">Hệ thống sẽ lưu số phút luyện tập và các câu còn vấp của bạn lên tiến độ tuần.</p>
+        `}
+
+        <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+          <button type="button" class="btn" onclick="closeModal()">Chưa, quay lại</button>
+          <button type="button" class="btn btn-primary" onclick="confirmFinishCurrentSession()">Chắc chắn, lưu tiến độ</button>
+        </div>
+      `);
+    }
+
+    async function confirmFinishCurrentSession() {
+      closeModal();
+      const stu = appState.student;
+      const st = stu.state;
+      const plan = st.activeSessionPlan;
+      if (!plan) return;
+      const setNum = plan.activeSet;
+      const setObj = plan.sets[setNum];
+      if (!setObj) return;
+
+      stopTimer();
+
+      const elapsedMins = Math.round(timer.elapsedSec / 60);
+      const loggedMins = elapsedMins >= 1 ? elapsedMins : setObj.mins;
+      const today = getTodayDateStr();
+      if (!st.minutesByDate) st.minutesByDate = {};
+      st.minutesByDate[today] = (st.minutesByDate[today] || 0) + loggedMins;
+
+      const info = getPartInfo(st.currentWeek);
+      const practicedTopics = [];
+      if (!st.chunkStage) st.chunkStage = {};
+      setObj.blocks.forEach(blk => {
+        blk.done = true;
+        if (!blk.isPastWeek && blk.chunks) {
+          blk.chunks.forEach(c => {
+            if (blk.targetStage) st.chunkStage[c.id] = Math.max(st.chunkStage[c.id] || 0, blk.targetStage);
+            c.segments.forEach(s => practicedTopics.push(`${s.title} (${formatRange(info.unit, s.start, s.end)})`));
+          });
+        }
+      });
+
+      setObj.completed = true;
+      if (!st.setsDone) st.setsDone = {};
+      st.setsDone[`d${plan.day}_s${setNum}`] = true;
+
+      const completedSetLabel = setNum === 1 ? 'Set 1 (Sáng)' : 'Set 2 (Tối)';
+      if (!st.completedTopicsLog) st.completedTopicsLog = [];
+      st.completedTopicsLog.unshift({
+        date: today,
+        label: `${completedSetLabel} · Ngày ${plan.day} · Tuần ${plan.week}`,
+        mins: loggedMins,
+        summary: practicedTopics.join(', ') || 'Ôn tập giãn cách'
+      });
+      st.completedTopicsLog = st.completedTopicsLog.slice(0, 20);
+
+      const weakNow = getWeakListForTopics(st.currentWeek, st.topics, st.weakQuestions);
+      const logEntry = {
+        studentId: stu.id,
+        studentName: stu.name,
+        phone3: stu.phone3,
+        classId: stu.classId,
+        week: st.currentWeek,
+        day: plan.day,
+        setIndex: setNum,
+        minutes: loggedMins,
+        topicsSummary: practicedTopics.join(', '),
+        weakCount: weakNow.length,
+        timestamp: new Date().toISOString()
+      };
+
+      let nextSet = 2, nextDay = plan.day, nextWeek = st.currentWeek, isNextWeek = false, isCourseDone = false;
+      if (setNum === 1) {
+        nextSet = 2; nextDay = plan.day; nextWeek = st.currentWeek;
+      } else if (plan.day < 6) {
+        nextSet = 1; nextDay = plan.day + 1; nextWeek = st.currentWeek;
+      } else if (st.currentWeek < 11) {
+        nextSet = 1; nextDay = 1; nextWeek = st.currentWeek + 1; isNextWeek = true;
+      } else {
+        isCourseDone = true;
+      }
+
+      st.pendingTransition = {
+        completedLabel: `${completedSetLabel} · Ngày ${plan.day} · Tuần ${plan.week}`,
+        loggedMins,
+        nextSet,
+        nextDay,
+        nextWeek,
+        isNextWeek,
+        isCourseDone
+      };
+      timer.sessionKey = null;
+
+      await syncStudent(logEntry);
+      showToast(`Đã lưu ${loggedMins} phút luyện tập!`);
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function proceedToNextTransition() {
+      const st = appState.student.state;
+      const tr = st.pendingTransition;
+      if (!tr) return;
+      st.pendingTransition = null;
+
+      if (tr.isCourseDone) {
+        if (!st.archivedWeeks) st.archivedWeeks = {};
+        st.archivedWeeks[st.currentWeek] = {
+          topics: JSON.parse(JSON.stringify(st.topics)),
+          weakQuestions: JSON.parse(JSON.stringify(st.weakQuestions || {}))
+        };
+        st.currentWeek = 1;
+        st.weekSetupDone = false;
+        st.currentDay = 1;
+        st.selectedSession = 1;
+        st.prevStatus = 'done';
+        st.topics = { prep: [], hw: [] };
+        st.setsDone = {};
+        st.chunkStage = {};
+        st.weakQuestions = {};
+        st.activeSessionPlan = null;
+        st.readyGatePending = false;
+        initWizardDraftFromState(st);
+        await syncStudent();
+        render();
+        return;
+      }
+
+      if (tr.isNextWeek) {
+        await completeWeekAndStartNext();
+        return;
+      }
+
+      st.currentDay = tr.nextDay;
+      st.selectedSession = tr.nextSet;
+      st.prevStatus = 'done';
+      if (st.timeBudget === 60 && tr.nextSet === 2) st.timeBudget = 30;
+      st.activeSessionPlan = generateActiveSessionPlan(st);
+      st.readyGatePending = true;
+      timer.sessionKey = null;
+
+      await syncStudent();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function completeWeekAndStartNext() {
+      const st = appState.student.state;
+      stopTimer();
+      if (!st.archivedWeeks) st.archivedWeeks = {};
+      st.archivedWeeks[st.currentWeek] = {
+        topics: JSON.parse(JSON.stringify(st.topics)),
+        weakQuestions: JSON.parse(JSON.stringify(st.weakQuestions || {}))
+      };
+
+      st.currentWeek = Math.min(11, st.currentWeek + 1);
+      st.weekSetupDone = false;
+      st.currentDay = 1;
+      st.selectedSession = 1;
+      st.prevStatus = 'done';
+      st.topics = { prep: [], hw: [] };
+      st.setsDone = {};
+      st.chunkStage = {};
+      st.weakQuestions = {};
+      st.activeSessionPlan = null;
+      st.pendingTransition = null;
+      st.readyGatePending = false;
+
+      initWizardDraftFromState(st);
+      await syncStudent();
+      showToast(`Chuyển sang thiết lập Tuần ${st.currentWeek}!`);
+      render();
+    }
+
+    function restartWeekWizardManually() {
+      stopTimer();
+      const st = appState.student.state;
+      st.weekSetupDone = false;
+      st.pendingTransition = null;
+      st.readyGatePending = false;
+      initWizardDraftFromState(st);
+      render();
+    }
+
+    function studentResetToTeacherTemplate() {
+      const stu = appState.student;
+      const st = stu.state;
+      const cls = appState.classes.find(c => c.id === stu.classId);
+      const tpl = cls && cls.weeklyTemplates && cls.weeklyTemplates[String(st.currentWeek)];
+      if (!tpl || (!tpl.prepTopics?.length && !tpl.hwTopics?.length)) {
+        showToast(`Giáo viên chưa cài đề mẫu cho Tuần ${st.currentWeek}.`);
+        return;
+      }
+      st.topics = {
+        prep: JSON.parse(JSON.stringify(tpl.prepTopics || [])),
+        hw: JSON.parse(JSON.stringify(tpl.hwTopics || []))
+      };
+      st.activeSessionPlan = generateActiveSessionPlan(st);
+      syncStudent();
+      showToast(`Đã khôi phục đề Tuần ${st.currentWeek} theo đề mẫu giáo viên.`);
+      render();
+    }
+
+    function copyWeeklyReport() {
+      const stu = appState.student;
+      const st = stu.state;
+      const doc = computeStudentDoc(stu);
+      const info = getPartInfo(st.currentWeek);
+      const lines = [
+        `BÁO CÁO TUẦN ${st.currentWeek} (${info.label}) — ${stu.name} (Lớp ${stu.classId})`,
+        `- Phiên 30 phút đã xong: ${doc.setsDoneCount}/12 phiên`,
+        `- Tổng thời gian tuần này: ${doc.weeklyMinutes} phút (Hôm nay: ${doc.todayMinutes} phút)`,
+        `- Câu còn vấp (${doc.weakCount}): ${doc.weakSummary || 'Không có'}`
+      ];
+      copyText(lines.join('\n'), 'Đã sao chép báo cáo tuần để gửi giáo viên!');
+    }
+
+    // =========================================================================
+    // 8. TEACHER ACTIONS (CLASSES, WHITELIST, TEMPLATES, FIREBASE CONFIG, CSV)
+    // =========================================================================
+    async function teacherCreateClass(e) {
+      e.preventDefault();
+      const id = document.getElementById('new-cls-id').value.trim().toUpperCase().replace(/\s+/g, '');
+      const name = document.getElementById('new-cls-name').value.trim();
+      if (!id || !name) { showToast('Vui lòng nhập Mã lớp và Tên lớp.'); return; }
+      if (appState.classes.some(c => c.id === id)) { showToast('Mã lớp đã tồn tại.'); return; }
+
+      const classObj = { id, name, whitelistEnabled: false, whitelist: [], weeklyTemplates: {} };
+      const ok = await storage.saveClass(classObj);
+      if (ok) {
+        appState.teacherClassId = id;
+        showToast(`Đã tạo lớp ${name}`);
+        render();
+      }
+    }
+
+    async function teacherToggleWhitelist() {
+      const cls = appState.classes.find(c => c.id === appState.teacherClassId);
+      if (!cls) return;
+      cls.whitelistEnabled = !cls.whitelistEnabled;
+      await storage.saveClass(cls);
+      showToast(cls.whitelistEnabled ? 'Đã BẬT kiểm tra danh sách lớp (Whitelist)' : 'Đã TẮT giới hạn — Ai cũng có thể vào lớp này');
+      render();
+    }
+
+    async function teacherAddRosterStudent(e) {
+      e.preventDefault();
+      const cls = appState.classes.find(c => c.id === appState.teacherClassId);
+      if (!cls) return;
+      const name = document.getElementById('roster-name').value.trim();
+      const phone3 = document.getElementById('roster-phone3').value.trim();
+      if (!name || !/^\d{3}$/.test(phone3)) {
+        showToast('Nhập đầy đủ Tên và đúng 3 số cuối SĐT.');
+        return;
+      }
+      if (!cls.whitelist) cls.whitelist = [];
+      cls.whitelist.push({ name, phone3 });
+      await storage.saveClass(cls);
+      showToast(`Đã thêm ${name} (${phone3}) vào danh sách lớp.`);
+      render();
+    }
+
+    async function teacherBulkImportRoster() {
+      const cls = appState.classes.find(c => c.id === appState.teacherClassId);
+      if (!cls) return;
+      const raw = document.getElementById('bulk-roster-input').value.trim();
+      if (!raw) { showToast('Vui lòng dán danh sách học viên trước.'); return; }
+      if (!cls.whitelist) cls.whitelist = [];
+      let added = 0;
+      raw.split('\n').forEach(line => {
+        const m = line.trim().match(/^(.+?)\s*[-–,:|]\s*(\d{3})$/);
+        if (m) {
+          const name = m[1].trim();
+          const phone3 = m[2].trim();
+          const exists = cls.whitelist.some(r => slugifyName(r.name) === slugifyName(name) && r.phone3 === phone3);
+          if (!exists) { cls.whitelist.push({ name, phone3 }); added++; }
+        }
+      });
+      await storage.saveClass(cls);
+      showToast(`Đã thêm nhanh ${added} học viên vào danh sách lớp!`);
+      render();
+    }
+
+    async function teacherRemoveRoster(idx) {
+      const cls = appState.classes.find(c => c.id === appState.teacherClassId);
+      if (!cls || !cls.whitelist) return;
+      cls.whitelist.splice(idx, 1);
+      await storage.saveClass(cls);
+      render();
+    }
+
+    async function teacherDeleteClass(classId) {
+      if (appState.classes.length <= 1) { showToast('Cần giữ lại ít nhất 1 lớp.'); return; }
+      await storage.deleteClass(classId);
+      if (appState.teacherClassId === classId && appState.classes.length) {
+        appState.teacherClassId = appState.classes[0].id;
+      }
+      showToast(`Đã xóa lớp ${classId}`);
+      render();
+    }
+
+    function getTeacherWeekTemplate(cls, week) {
+      if (!cls.weeklyTemplates) cls.weeklyTemplates = {};
+      const wk = String(week);
+      if (!cls.weeklyTemplates[wk]) cls.weeklyTemplates[wk] = { prepTopics: [], hwTopics: [] };
+      return cls.weeklyTemplates[wk];
+    }
+
+    async function teacherSaveTemplate() {
+      const cls = appState.classes.find(c => c.id === appState.teacherClassId);
+      if (!cls) return;
+      const ok = await storage.saveClass(cls);
+      if (ok) showToast(`Đã lưu đề mẫu Tuần ${appState.teacherTemplateWeek} cho lớp ${cls.id}`);
+    }
+
+    async function teacherSeedClassesToFirebase() {
+      if (!fb.connected || !fb.db) {
+        showToast('Hãy kết nối Firebase trước khi khởi tạo lớp mẫu.');
+        return;
+      }
+      const seeds = buildSeedClasses();
+      for (const c of seeds) {
+        await storage.saveClass(c);
+      }
+      appState.teacherClassId = seeds[0].id;
+      showToast('Đã khởi tạo 2 lớp mẫu (K1, K2) lên Firebase Firestore!');
+      render();
+    }
+
+    async function teacherSaveTempFirebaseConfig() {
+      const raw = document.getElementById('fb-config-input').value.trim();
+      if (!raw) { showToast('Vui lòng dán JSON Firebase Config.'); return; }
+      try {
+        // Allow both pure JSON and JS object literal copied from Firebase Console
+        let cleaned = raw
+          .replace(/^(const|let|var)\s+\w+\s*=\s*/, '')
+          .replace(/;\s*$/, '');
+        cleaned = cleaned.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
+        const parsed = JSON.parse(cleaned);
+        if (!parsed.apiKey || !parsed.projectId) {
+          showToast('Thiếu apiKey hoặc projectId trong Firebase Config.');
+          return;
+        }
+        localStorage.setItem(TEMP_FB_CONFIG_KEY, JSON.stringify(parsed));
+        showToast('Đã lưu cấu hình Firebase tạm! Đang tải lại để kết nối...');
+        setTimeout(() => window.location.reload(), 600);
+      } catch (e) {
+        showToast('Định dạng Config chưa đúng. Hãy copy nguyên khối { apiKey: "...", ... } từ Firebase Console.');
+      }
+    }
+
+    function teacherResetTempFirebaseConfig() {
+      localStorage.removeItem(TEMP_FB_CONFIG_KEY);
+      showToast('Đã xóa cấu hình tạm. Đang chuyển về Chế độ dùng thử...');
+      setTimeout(() => window.location.reload(), 500);
+    }
+
+    function getActivityStatus(s, today) {
+      const minsToday = s.lastStudyDate === today ? (s.todayMinutes || 0) : 0;
+      if (minsToday > 0) return { label: 'Đã học hôm nay', badge: 'pill-teal' };
+      const diff = daysBetween(s.lastStudyDate, today);
+      if (diff >= 2) return { label: diff > 100 ? 'Chưa bắt đầu' : `Nghỉ ${diff} ngày`, badge: 'pill-danger' };
+      return { label: 'Chưa học hôm nay', badge: 'pill-amber' };
+    }
+
+    function exportTeacherCsv() {
+      const clsId = appState.teacherClassId;
+      const today = getTodayDateStr();
+      const rows = Object.values(appState.studentsMap || {}).filter(s => s.classId === clsId);
+      const headers = ['Họ và tên', '3 số cuối SĐT', 'Lớp', 'Tuần', 'Phút hôm nay', 'Phút tuần này', 'Phiên 30p đã xong', 'Trạng thái', 'Số câu vấp', 'Chi tiết câu vấp', 'Chủ đề tuần này'];
+      const escCsv = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const lines = [headers.map(escCsv).join(',')];
+
+      rows.forEach(s => {
+        const st = getActivityStatus(s, today);
+        const minsToday = s.lastStudyDate === today ? (s.todayMinutes || 0) : 0;
+        lines.push([
+          s.name, s.phone3, s.classId, s.currentWeek || 1,
+          minsToday, s.weeklyMinutes || 0, `${s.setsDoneCount || 0}/12`,
+          st.label, s.weakCount || 0, s.weakSummary || '', s.topicsSummary || ''
+        ].map(escCsv).join(','));
+      });
+
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `tien_do_${clsId}_${today}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Đã xuất file CSV tiến độ lớp ${clsId}!`);
+    }
+
+    function openStudentDetailModal(studentId) {
+      const s = appState.studentsMap[studentId];
+      if (!s) return;
+      const st = s.state || createEmptyStudentState(s.currentWeek);
+      const info = getPartInfo(st.currentWeek);
+      const setsDone = st.setsDone || {};
+      const logs = st.completedTopicsLog || [];
+      openModal(`
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:14px;">
+          <div>
+            <h3 class="section-title" style="font-size:17px;">${esc(s.name)} <span style="color:var(--text-muted); font-weight:500;">(***${esc(s.phone3)})</span></h3>
+            <p class="section-desc">Lớp ${esc(s.classId)} · Tuần ${st.currentWeek} (${info.label})</p>
+          </div>
+          <button type="button" class="btn-icon" onclick="closeModal()">&times;</button>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <strong style="font-size:13.5px; display:block; margin-bottom:6px;">Câu còn vấp cần sửa trên lớp (${s.weakCount || 0})</strong>
+          ${s.weakSummary
+            ? `<div class="banner banner-amber" style="margin-bottom:0;">${esc(s.weakSummary)}</div>`
+            : `<p class="section-desc">Chưa có câu nào bị đánh dấu vấp.</p>`}
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <strong style="font-size:13.5px; display:block; margin-bottom:6px;">Chủ đề tuần này</strong>
+          <div class="group-row">${esc(s.topicsSummary || 'Chưa thiết lập chủ đề.')}</div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <strong style="font-size:13.5px; display:block; margin-bottom:8px;">Tiến độ học hiện tại (${s.setsDoneCount || 0} / 12 phiên)</strong>
+          <div class="checklist-grid">
+            ${[1, 2, 3, 4, 5, 6].map(d => `
+              <div class="day-check-col">
+                <div class="day-check-label">Ngày ${d}</div>
+                <div class="check-cell ${setsDone[`d${d}_s1`] ? 'done' : ''}">${setsDone[`d${d}_s1`] ? '✓ ' : ''}Sáng (30p)</div>
+                <div class="check-cell ${setsDone[`d${d}_s2`] ? 'done' : ''}">${setsDone[`d${d}_s2`] ? '✓ ' : ''}Tối (30p)</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div>
+          <strong style="font-size:13.5px; display:block; margin-bottom:6px;">Nhật ký phiên học gần nhất</strong>
+          ${logs.length ? logs.slice(0, 5).map(l => `
+            <div class="group-row">
+              <div>
+                <strong>${esc(l.label)}</strong> <span class="pill pill-teal tabular">+${l.mins}p</span>
+                <div class="section-desc" style="font-size:12px;">${esc(l.summary)}</div>
+              </div>
+              <span class="section-desc tabular" style="font-size:12px;">${esc(l.date)}</span>
+            </div>
+          `).join('') : `<p class="section-desc">Chưa có nhật ký phiên học.</p>`}
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 9. UI HELPERS (MODAL, TOAST, CLIPBOARD, CONNECTION PILL)
+    // =========================================================================
+    function openModal(html) {
+      document.getElementById('modal-content').innerHTML = html;
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('visible'), 3200);
+    }
+
+    function copyText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('Không thể sao chép tự động.'); }
+      document.body.removeChild(ta);
+    }
+
+    function renderConnectionPill() {
+      if (fb.connected) {
+        return `<span class="pill pill-teal"><span class="pill-dot"></span>Đã kết nối Firebase: ${esc(fb.projectId)}</span>`;
+      }
+      return `<span class="pill pill-amber"><span class="pill-dot"></span>Chế độ dùng thử (chưa nối Firebase)</span>`;
+    }
+
+    // =========================================================================
+    // 10. RENDER VIEWS
+    // =========================================================================
+    function render() {
+      const root = document.getElementById('app');
+      if (!appState.role) {
+        root.innerHTML = renderLoginView();
+      } else if (appState.role === 'student') {
+        const st = appState.student.state;
+        if (!st.weekSetupDone) root.innerHTML = renderStudentWizardShell();
+        else root.innerHTML = renderStudentActiveShell();
+      } else {
+        root.innerHTML = renderTeacherShell();
+      }
+    }
+
+    // A. LOGIN VIEW
+    function renderLoginView() {
+      const isStu = appState.loginTab === 'student';
+      return `
+        <div class="login-shell">
+          <div class="login-card">
+            <div style="text-align:center; margin-bottom:20px;">
+              <div style="margin-bottom:10px;">${renderConnectionPill()}</div>
+              <h1 style="margin:0 0 4px; font-size:21px; font-weight:700; letter-spacing:-0.02em;">Lộ Trình Luyện Nói IELTS</h1>
+              <p class="section-desc">Band 4.0 → 5.5 · Luyện tập giãn cách mỗi ngày</p>
+            </div>
+
+            <div class="segment-control" style="margin-bottom:20px;">
+              <button type="button" class="segment-btn ${isStu ? 'active' : ''}" onclick="appState.loginTab='student'; appState.loginError=''; render();">Học viên</button>
+              <button type="button" class="segment-btn ${!isStu ? 'active' : ''}" onclick="appState.loginTab='teacher'; appState.loginError=''; render();">Giáo viên</button>
+            </div>
+
+            ${appState.loginError ? `<div class="error-msg">${esc(appState.loginError)}</div>` : ''}
+
+            ${isStu ? `
+              <form onsubmit="handleStudentLogin(event)">
+                <div class="field-group">
+                  <label class="field-label" for="login-class">Lớp học</label>
+                  <select id="login-class" class="select">
+                    ${appState.classes.length
+                      ? appState.classes.map(c => `<option value="${esc(c.id)}">${esc(c.name)}${c.whitelistEnabled ? ' (Theo danh sách)' : ''}</option>`).join('')
+                      : `<option value="">Chưa có lớp học nào trên hệ thống</option>`}
+                  </select>
+                </div>
+                ${!appState.classes.length ? `
+                  <div class="banner banner-amber" style="margin-bottom:14px;">
+                    <div>Giáo viên chưa tạo lớp trên hệ thống — vui lòng báo giáo viên vào mục <strong>Giáo viên</strong> để tạo lớp.</div>
+                  </div>
+                ` : ''}
+                <div class="field-group">
+                  <label class="field-label" for="login-name">Họ và tên</label>
+                  <input id="login-name" type="text" class="input" placeholder="VD: Minh Anh" autocomplete="name" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="login-phone3">3 số cuối SĐT</label>
+                  <input id="login-phone3" type="text" inputmode="numeric" maxlength="3" class="input tabular" placeholder="VD: 482" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" ${!appState.classes.length ? 'disabled' : ''}>Tiếp tục →</button>
+                <p class="section-desc" style="margin-top:14px; font-size:12px; text-align:center;">
+                  Nhập đúng Tên và 3 số cuối SĐT khi đổi điện thoại để tự động đồng bộ tiến độ.
+                </p>
+              </form>
+            ` : `
+              <form onsubmit="handleTeacherLogin(event)">
+                <div class="field-group">
+                  <label class="field-label" for="teacher-pass">Mật mã giáo viên</label>
+                  <input id="teacher-pass" type="password" inputmode="numeric" class="input" placeholder="Nhập mật mã (2004)" />
+                </div>
+                <button type="submit" class="btn btn-dark btn-full">Vào bảng quản lý</button>
+              </form>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // B. STUDENT GUIDED STEP-BY-STEP WIZARD (HIDES ALL 4 TABS)
+    function renderStudentWizardShell() {
+      const stu = appState.student;
+      const d = appState.wizardDraft || (initWizardDraftFromState(stu.state), appState.wizardDraft);
+      const step = appState.wizardStep;
+      const info = getPartInfo(d.currentWeek);
+      const pct = Math.round((step / 5) * 100);
+      const cls = appState.classes.find(c => c.id === stu.classId);
+      const hasSample = !!(cls && cls.weeklyTemplates && cls.weeklyTemplates[String(d.currentWeek)] &&
+        ((cls.weeklyTemplates[String(d.currentWeek)].prepTopics || []).length || (cls.weeklyTemplates[String(d.currentWeek)].hwTopics || []).length));
+
+      let cardHtml = '';
+
+      if (step === 1) {
+        cardHtml = `
+          <h2 class="wizard-question">Bạn đang học ở Tuần mấy?</h2>
+          <p class="section-desc" style="margin-bottom:14px;">Chọn đúng tuần học để hệ thống tự chia nhịp ôn phù hợp với từng phần thi.</p>
+
+          <div class="week-group-label">Tuần 1–3 · Speaking Part 1</div>
+          <div class="week-grid">
+            ${[1, 2, 3].map(w => `<button type="button" class="pill-btn ${d.currentWeek === w ? 'active' : ''}" onclick="appState.wizardDraft.currentWeek=${w}; render();">Tuần ${w}</button>`).join('')}
+          </div>
+
+          <div class="week-group-label">Tuần 4–6 · Speaking Part 3</div>
+          <div class="week-grid">
+            ${[4, 5, 6].map(w => `<button type="button" class="pill-btn ${d.currentWeek === w ? 'active' : ''}" onclick="appState.wizardDraft.currentWeek=${w}; render();">Tuần ${w}</button>`).join('')}
+          </div>
+
+          <div class="week-group-label">Tuần 7–11 · Speaking Part 2 (Cue Card)</div>
+          <div class="week-grid">
+            ${[7, 8, 9, 10, 11].map(w => `<button type="button" class="pill-btn ${d.currentWeek === w ? 'active' : ''}" onclick="appState.wizardDraft.currentWeek=${w}; render();">Tuần ${w}</button>`).join('')}
+          </div>
+
+          <div class="wizard-footer">
+            <span></span>
+            <button type="button" class="btn btn-primary" onclick="wizardNext()">Tiếp tục →</button>
+          </div>
+        `;
+      } else if (step === 2) {
+        const totalPrep = d.prep.reduce((s, t) => s + clampNum(t.count, 1, 25), 0);
+        cardHtml = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+            <h2 class="wizard-question" style="margin:0;">Bài tập trên lớp tuần ${d.currentWeek}</h2>
+            <span class="pill pill-teal tabular">Tổng: ${totalPrep} ${info.unit.toLowerCase()}</span>
+          </div>
+          <p class="section-desc" style="margin-bottom:12px;">
+            VD: Có 15 câu, bạn đã làm 5 câu đầu và còn 6 câu tiếp theo → nhập <strong>Số câu hỏi: 6</strong>, <strong>Từ câu hỏi số: 6</strong>.
+          </p>
+
+          ${hasSample ? `
+            <div style="margin-bottom:14px;">
+              <button type="button" class="btn btn-sm" onclick="wizardLoadTeacherSample()">Lấy đề mẫu của giáo viên</button>
+            </div>
+          ` : ''}
+
+          <div class="topic-3col-header">
+            <span>Tên chủ đề</span>
+            <span>Số câu hỏi</span>
+            <span>Từ câu hỏi số</span>
+            <span></span>
+          </div>
+          ${d.prep.map((t, i) => `
+            <div class="topic-3col-row">
+              <input type="text" class="input" value="${esc(t.title)}" placeholder="VD: Hometown" oninput="appState.wizardDraft.prep[${i}].title=this.value" />
+              <input type="number" min="1" max="25" class="input tabular" value="${t.count}" onchange="appState.wizardDraft.prep[${i}].count=clampNum(this.value,1,25); render();" />
+              <input type="number" min="1" max="50" class="input tabular" value="${t.startNum || 1}" onchange="appState.wizardDraft.prep[${i}].startNum=clampNum(this.value,1,50); render();" />
+              <button type="button" class="btn-icon" onclick="appState.wizardDraft.prep.splice(${i},1); render();" title="Xóa">&times;</button>
+            </div>
+          `).join('')}
+
+          <button type="button" class="text-link" style="margin-top:4px;" onclick="appState.wizardDraft.prep.push({id:genId('p'),title:'',count:4,startNum:1}); render();">+ Thêm chủ đề</button>
+
+          <div class="wizard-footer">
+            <button type="button" class="btn" onclick="wizardBack()">← Quay lại</button>
+            <button type="button" class="btn btn-primary" onclick="wizardNext()">Tiếp tục →</button>
+          </div>
+        `;
+      } else if (step === 3) {
+        const totalHw = d.hw.reduce((s, t) => s + clampNum(t.count, 1, 25), 0);
+        cardHtml = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+            <h2 class="wizard-question" style="margin:0;">Bài tập về nhà (chủ đề mới)</h2>
+            <span class="pill pill-blue tabular">Tổng: ${totalHw} ${info.unit.toLowerCase()}</span>
+          </div>
+          <p class="section-desc" style="margin-bottom:14px;">Nhập các chủ đề bài tập về nhà còn lại chưa làm. Nếu tuần này chưa có, bạn có thể bấm bỏ qua.</p>
+
+          ${d.hw.length ? `
+            <div class="topic-3col-header">
+              <span>Tên chủ đề</span>
+              <span>Số câu hỏi</span>
+              <span>Từ câu hỏi số</span>
+              <span></span>
+            </div>
+            ${d.hw.map((t, i) => `
+              <div class="topic-3col-row">
+                <input type="text" class="input" value="${esc(t.title)}" placeholder="VD: Hobbies" oninput="appState.wizardDraft.hw[${i}].title=this.value" />
+                <input type="number" min="1" max="25" class="input tabular" value="${t.count}" onchange="appState.wizardDraft.hw[${i}].count=clampNum(this.value,1,25); render();" />
+                <input type="number" min="1" max="50" class="input tabular" value="${t.startNum || 1}" onchange="appState.wizardDraft.hw[${i}].startNum=clampNum(this.value,1,50); render();" />
+                <button type="button" class="btn-icon" onclick="appState.wizardDraft.hw.splice(${i},1); render();" title="Xóa">&times;</button>
+              </div>
+            `).join('')}
+          ` : ''}
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:6px;">
+            <button type="button" class="text-link" onclick="appState.wizardDraft.hw.push({id:genId('h'),title:'',count:3,startNum:1}); render();">+ Thêm chủ đề BTVN</button>
+            <button type="button" class="btn btn-sm" onclick="wizardSkipHw()">Tuần này chưa có BTVN — Bỏ qua</button>
+          </div>
+
+          <div class="wizard-footer">
+            <button type="button" class="btn" onclick="wizardBack()">← Quay lại</button>
+            <button type="button" class="btn btn-primary" onclick="wizardNext()">Tiếp tục →</button>
+          </div>
+        `;
+      } else if (step === 4) {
+        cardHtml = `
+          <h2 class="wizard-question">Trạng thái học hôm nay</h2>
+          <p class="section-desc" style="margin-bottom:16px;">Chọn ngày, phiên học và quỹ thời gian thực tế để hệ thống chia đúng tải cho bạn.</p>
+
+          <div class="field-group">
+            <label class="field-label">Ngày thứ mấy sau buổi học?</label>
+            <div class="day-grid">
+              ${[1, 2, 3, 4, 5, 6].map(day => `
+                <button type="button" class="pill-btn ${d.currentDay === day ? 'active' : ''}" onclick="appState.wizardDraft.currentDay=${day}; render();">Ngày ${day}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Phiên học hiện tại</label>
+            <div class="segment-control">
+              <button type="button" class="segment-btn ${d.selectedSession === 1 ? 'active' : ''}" onclick="appState.wizardDraft.selectedSession=1; render();">Set 1 · Sáng (30p)</button>
+              <button type="button" class="segment-btn ${d.selectedSession === 2 ? 'active' : ''}" onclick="appState.wizardDraft.selectedSession=2; render();">Set 2 · Tối (30p)</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Trạng thái buổi trước</label>
+            <div class="option-grid">
+              ${[
+                { id: 'done', t: 'Đã xong', s: 'Đúng nhịp' },
+                { id: 'missed_one', t: 'Lỡ 1 phiên', s: 'Ưu tiên ôn bù' },
+                { id: 'missed_more', t: 'Lỡ >1 ngày', s: 'Ưu tiên học mới' }
+              ].map(o => `
+                <button type="button" class="option-card ${d.prevStatus === o.id ? 'active' : ''}" onclick="appState.wizardDraft.prevStatus='${o.id}'; render();">
+                  <span class="option-card-title">${o.t}</span>
+                  <span class="option-card-sub">${o.s}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label">Quỹ thời gian hôm nay</label>
+            <div class="option-grid">
+              ${[
+                { m: 15, t: '15 phút', s: 'Rút gọn khi bận' },
+                { m: 30, t: '30 phút', s: 'Chuẩn 1 phiên' },
+                { m: 60, t: '60 phút', s: 'Tách 2 phiên × 30p' }
+              ].map(o => `
+                <button type="button" class="option-card ${d.timeBudget === o.m ? 'active' : ''}" onclick="appState.wizardDraft.timeBudget=${o.m}; render();">
+                  <span class="option-card-title tabular">${o.t}</span>
+                  <span class="option-card-sub">${o.s}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="wizard-footer">
+            <button type="button" class="btn" onclick="wizardBack()">← Quay lại</button>
+            <button type="button" class="btn btn-primary" onclick="wizardNext()">Tiếp tục →</button>
+          </div>
+        `;
+      } else if (step === 5) {
+        let readyQ = 'Bạn đã sẵn sàng để bắt đầu 30 phút đầu tiên cho ngày hôm nay chưa?';
+        if (d.timeBudget === 15) readyQ = 'Bạn đã sẵn sàng để bắt đầu 15 phút luyện tập hôm nay chưa?';
+        else if (d.timeBudget === 30 && d.selectedSession === 2) readyQ = 'Bạn đã sẵn sàng để bắt đầu 30 phút thứ hai cho ngày hôm nay chưa?';
+
+        cardHtml = `
+          <div class="ready-gate">
+            <h2 class="ready-question">${readyQ}</h2>
+            <button type="button" class="btn btn-primary btn-lg" onclick="launchFromReadyGate()">Bắt đầu ngay</button>
+            <div style="margin-top:18px;">
+              <button type="button" class="text-link" style="color:var(--text-muted);" onclick="wizardBack()">← Quay lại chỉnh sửa</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <header class="app-header">
+          <div class="header-inner narrow wizard-bar">
+            <div class="header-top">
+              <div class="header-brand">
+                <span class="pill pill-teal">${esc(stu.classId)}</span>
+                <strong style="font-size:15px;">${esc(stu.name)}</strong>
+              </div>
+              <div class="header-actions">
+                ${renderConnectionPill()}
+                <button type="button" class="text-link" style="color:var(--text-secondary);" onclick="logout()">Đăng xuất</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="main-container wizard-wrap">
+          ${step < 5 ? `
+            <div class="wizard-progress-wrap">
+              <div class="wizard-progress-meta tabular">
+                <span>Thiết lập lộ trình tuần</span>
+                <span>Bước ${step} / 4</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+            </div>
+          ` : ''}
+          <section class="card">${cardHtml}</section>
+        </main>
+      `;
+    }
+
+    // C. STUDENT ACTIVE 4-TAB SHELL
+    function renderStudentActiveShell() {
+      const stu = appState.student;
+      let body = '';
+      if (appState.studentTab === 'control') body = renderStudentControlTab();
+      else if (appState.studentTab === 'today') body = renderStudentTodayTab();
+      else if (appState.studentTab === 'progress') body = renderStudentProgressTab();
+      else body = renderStudentGuideTab();
+
+      return `
+        <header class="app-header">
+          <div class="header-inner narrow">
+            <div class="header-top">
+              <div class="header-brand">
+                <span class="pill pill-teal">${esc(stu.classId)}</span>
+                <strong style="font-size:15px;">${esc(stu.name)} <span style="color:var(--text-muted); font-weight:500;">(${esc(stu.phone3)})</span></strong>
+              </div>
+              <div class="header-actions">
+                ${renderConnectionPill()}
+                <button type="button" class="text-link" style="color:var(--text-secondary);" onclick="logout()">Đăng xuất</button>
+              </div>
+            </div>
+            <nav class="nav-tabs">
+              <button type="button" class="nav-tab ${appState.studentTab === 'control' ? 'active' : ''}" onclick="stopTimer(); appState.studentTab='control'; render();">Điều chỉnh lịch học</button>
+              <button type="button" class="nav-tab ${appState.studentTab === 'today' ? 'active' : ''}" onclick="appState.studentTab='today'; render();">Bài hôm nay</button>
+              <button type="button" class="nav-tab ${appState.studentTab === 'progress' ? 'active' : ''}" onclick="stopTimer(); appState.studentTab='progress'; render();">Tiến độ &amp; Đề tuần</button>
+              <button type="button" class="nav-tab ${appState.studentTab === 'guide' ? 'active' : ''}" onclick="stopTimer(); appState.studentTab='guide'; render();">Hướng dẫn</button>
+            </nav>
+          </div>
+        </header>
+        <main class="main-container narrow">${body}</main>
+      `;
+    }
+
+    function renderStudentTodayTab() {
+      const st = appState.student.state;
+      const info = getPartInfo(st.currentWeek);
+
+      if (st.pendingTransition) {
+        const tr = st.pendingTransition;
+        const nextSetLabel = tr.nextSet === 1 ? 'Set 1 (Sáng)' : 'Set 2 (Tối)';
+        let nextTitle = '';
+        let nextNote = '';
+        let btnLabel = '';
+
+        if (tr.isCourseDone) {
+          nextTitle = 'Chúc mừng hoàn thành trọn vẹn lộ trình 11 tuần!';
+          nextNote = 'Bạn đã hoàn thành toàn bộ chu kỳ luyện Speaking Part 1, Part 3 và Part 2.';
+          btnLabel = 'Bắt đầu chu kỳ ôn tập mới →';
+        } else if (tr.isNextWeek) {
+          nextTitle = `Chuyển sang đợt học tiếp theo: Set 1 (Sáng) · Ngày thứ 1 · Tuần ${tr.nextWeek}`;
+          nextNote = 'Toàn bộ chủ đề và câu còn vấp của tuần này sẽ được lưu lại để tự động nhắc ôn giãn cách trong các tuần tới.';
+          btnLabel = `Bắt đầu thiết lập Tuần ${tr.nextWeek} →`;
+        } else {
+          nextTitle = `Chuyển sang đợt học tiếp theo: ${nextSetLabel} · Ngày thứ ${tr.nextDay} · Tuần ${tr.nextWeek}`;
+          nextNote = tr.nextSet === 2
+            ? 'Hãy nghỉ giãn cách khoảng 6–10 tiếng trước khi bước vào Set 2 (Tối) để não ghi nhớ hiệu quả nhất.'
+            : 'Chúc bạn ngủ ngon! Giấc ngủ sẽ giúp não củng cố trí nhớ dài hạn để ngày mai luyện Set 1 (Sáng) mượt mà hơn.';
+          btnLabel = `Chuyển sang ${nextSetLabel} · Ngày thứ ${tr.nextDay} · Tuần ${tr.nextWeek} →`;
+        }
+
+        return `
+          <section class="card transition-card">
+            <div class="transition-check">✓</div>
+            <h2 class="section-title" style="font-size:18.5px; margin-bottom:4px;">Hoàn thành phiên học!</h2>
+            <p class="section-desc tabular">Đã lưu: <strong>${esc(tr.completedLabel)}</strong> (+${tr.loggedMins} phút)</p>
+
+            <div class="transition-next-box">
+              <div class="transition-next-kicker">Đợt học tiếp theo</div>
+              <div class="transition-next-title">${esc(nextTitle)}</div>
+              <p class="transition-next-note">${esc(nextNote)}</p>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <button type="button" class="btn btn-primary btn-lg btn-full" onclick="proceedToNextTransition()">${esc(btnLabel)}</button>
+              <button type="button" class="btn btn-full" onclick="appState.studentTab='progress'; render();">Xem tiến độ học hiện tại</button>
+            </div>
+          </section>
+        `;
+      }
+
+      if (st.readyGatePending) {
+        const setLabel = st.selectedSession === 1 ? 'Set 1 (Sáng)' : 'Set 2 (Tối)';
+        const readyQ = st.timeBudget === 15
+          ? 'Bạn đã sẵn sàng để bắt đầu 15 phút luyện tập hôm nay chưa?'
+          : (st.selectedSession === 2
+            ? 'Bạn đã sẵn sàng để bắt đầu 30 phút thứ hai cho ngày hôm nay chưa?'
+            : 'Bạn đã sẵn sàng để bắt đầu 30 phút đầu tiên cho ngày hôm nay chưa?');
+
+        return `
+          <section class="card ready-gate">
+            <div style="margin-bottom:12px;">
+              <span class="pill pill-teal tabular">${setLabel} · Ngày ${st.currentDay} · Tuần ${st.currentWeek} (${info.label})</span>
+            </div>
+            <h2 class="ready-question">${readyQ}</h2>
+            <button type="button" class="btn btn-primary btn-lg" onclick="launchFromInWeekReadyGate()">Bắt đầu ngay</button>
+          </section>
+        `;
+      }
+
+      let setsDoneCount = 0;
+      for (let d = 1; d <= 6; d++) {
+        if (st.setsDone && st.setsDone[`d${d}_s1`]) setsDoneCount++;
+        if (st.setsDone && st.setsDone[`d${d}_s2`]) setsDoneCount++;
+      }
+      if (setsDoneCount >= 12) {
+        return `
+          <section class="card" style="text-align:center; padding:36px 22px;">
+            <div class="transition-check">✓</div>
+            <h2 class="section-title" style="font-size:18px; margin-bottom:6px;">Bạn đã hoàn thành toàn bộ bài tập Tuần ${st.currentWeek}!</h2>
+            <p class="section-desc" style="margin-bottom:22px;">Toàn bộ chủ đề tuần này sẽ được lưu lại để tự động nhắc ôn giãn cách trong các tuần tới.</p>
+            <button type="button" class="btn btn-primary btn-lg" onclick="completeWeekAndStartNext()">Bắt đầu thiết lập tuần tiếp theo →</button>
+          </section>
+        `;
+      }
+
+      if (!st.activeSessionPlan) st.activeSessionPlan = generateActiveSessionPlan(st);
+      const plan = st.activeSessionPlan;
+      const setObj = plan.sets[plan.activeSet];
+      initTimerForSet(plan, false);
+
+      const totalBlocks = setObj.blocks.length;
+      const doneBlocks = setObj.blocks.filter(b => b.done).length;
+      const pct = totalBlocks ? Math.round((doneBlocks / totalBlocks) * 100) : 0;
+
+      let html = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+          <strong class="tabular" style="font-size:14.5px;">Tuần ${plan.week} · ${info.label} · Ngày ${plan.day} · Set ${plan.activeSet} (${plan.activeSet === 1 ? 'Sáng' : 'Tối'})</strong>
+          <button type="button" class="text-link" onclick="appState.studentTab='control'; render();">Điều chỉnh lịch học</button>
+        </div>
+      `;
+
+      if (plan.timeBudget === 60) {
+        html += `
+          <div class="segment-control" style="margin-bottom:12px;">
+            <button type="button" class="segment-btn ${plan.activeSet === 1 ? 'active' : ''}" onclick="stopTimer(); appState.student.state.activeSessionPlan.activeSet=1; timer.sessionKey=null; render();">
+              ${plan.sets[1].completed ? '✓ ' : ''}Set 1 — Sáng (30p)
+            </button>
+            <button type="button" class="segment-btn ${plan.activeSet === 2 ? 'active' : ''}" onclick="stopTimer(); appState.student.state.activeSessionPlan.activeSet=2; timer.sessionKey=null; render();">
+              ${plan.sets[2].completed ? '✓ ' : ''}Set 2 — Tối (30p)
+            </button>
+          </div>
+          <div class="banner banner-teal">
+            <div>Hãy tách <strong>Set 1 — Sáng (30p)</strong> và <strong>Set 2 — Tối (30p)</strong> cách nhau 6–10 tiếng (hoặc qua giấc ngủ) để ghi nhớ lâu hơn — tránh học dồn 60 phút liền.</div>
+          </div>
+        `;
+      }
+
+      html += `
+        <section class="timer-hero">
+          <div>
+            <div id="live-timer-digits" class="timer-digits tabular">${formatClock(timer.remSec)}</div>
+            <div id="live-timer-elapsed" class="timer-meta tabular">Đã luyện: ${Math.floor(timer.elapsedSec / 60)} phút · Mục tiêu: ${setObj.mins} phút</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="toggleTimer()">${timer.running ? 'Tạm dừng' : 'Tiếp tục'}</button>
+            <button type="button" class="btn btn-sm" onclick="addOneMinute()">+1 phút</button>
+            <button type="button" class="btn-icon" onclick="resetTimer()" title="Đặt lại">↺</button>
+            <button type="button" class="btn-icon" onclick="toggleChime()" title="Bật/Tắt chuông">${timer.chimeOn ? '🔔' : '🔕'}</button>
+          </div>
+        </section>
+
+        <div style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:600; color:var(--text-muted); margin-bottom:5px;">
+            <span>Tiến độ phiên học</span>
+            <span class="tabular">${doneBlocks} / ${totalBlocks} phần</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+        </div>
+      `;
+
+      setObj.blocks.forEach(blk => {
+        let contentHtml = '';
+        let weakSectionHtml = '';
+
+        if (blk.isPastWeek && blk.pastInfo) {
+          const p = blk.pastInfo;
+          contentHtml = `
+            <div class="exercise-title">Tuần ${p.targetWeek} · ${p.partLabel}</div>
+            <p class="section-desc">Chủ đề: ${esc(p.topics.join(' · ') || `Mở lại vở Tuần ${p.targetWeek}`)}</p>
+            ${p.weakList.length ? `<div class="banner banner-amber" style="margin-top:8px; margin-bottom:0;"><strong>Ưu tiên câu từng vấp:</strong> ${p.weakList.map(x => `${esc(x.title)} (${x.unit} ${x.num})`).join(', ')}</div>` : ''}
+          `;
+        } else {
+          contentHtml = blk.chunks.flatMap(c => c.segments.map(s => `
+            <div class="exercise-title">${c.section === 'hw' ? 'Bài về nhà · ' : ''}${esc(s.title)} · ${formatRange(info.unit, s.start, s.end)}</div>
+          `)).join('');
+
+          let weakCount = 0;
+          const chipsHtml = blk.chunks.flatMap(c => c.segments.map(s => {
+            const btns = [];
+            for (let n = s.start; n <= s.end; n++) {
+              const k = getWeakKey(plan.week, c.section, s.topicId, n);
+              const isW = !!(st.weakQuestions && st.weakQuestions[k]);
+              if (isW) weakCount++;
+              btns.push(`<button type="button" class="q-chip ${isW ? 'is-weak' : ''}" onclick="toggleWeakQuestion('${k}')">${esc(s.baseTitle || s.title)} · ${info.unit} ${n}</button>`);
+            }
+            return `<div style="margin-bottom:8px;"><div style="font-size:12px;font-weight:600;color:var(--text-secondary);">${esc(s.title)}</div><div class="weak-chip-list">${btns.join('')}</div></div>`;
+          })).join('');
+
+          const isOpen = !!appState.openWeakBlocks[blk.id];
+          weakSectionHtml = `
+            <div style="margin-top:10px;">
+              <button type="button" class="btn btn-sm" onclick="appState.openWeakBlocks['${blk.id}']=!appState.openWeakBlocks['${blk.id}']; render();">
+                Đánh dấu câu vấp${weakCount > 0 ? ` (${weakCount})` : ''}
+              </button>
+              ${isOpen ? `<div class="weak-drawer">${chipsHtml}</div>` : ''}
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="exercise-card ${blk.done ? 'is-done' : ''}">
+            <div class="exercise-top">
+              <button type="button" class="check-box-btn ${blk.done ? 'checked' : ''}" onclick="toggleBlockDone('${blk.id}')" aria-label="Đánh dấu hoàn thành">${blk.done ? '✓' : ''}</button>
+              <div class="exercise-body">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                  <span class="pill ${blk.badgeClass}">${esc(blk.tag)}</span>
+                  <span class="tabular" style="font-size:13px; font-weight:700; color:var(--text-secondary);">${blk.mins} phút</span>
+                </div>
+                ${contentHtml}
+                ${weakSectionHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div style="margin-top:18px; display:flex; flex-direction:column; gap:10px;">
+          <button type="button" class="btn btn-primary btn-lg btn-full" onclick="openConfirmFinishModal()">Hoàn thành phiên học &amp; Lưu tiến độ</button>
+          <button type="button" class="btn btn-sm" onclick="completeWeekAndStartNext()">Hoàn thành tuần ${st.currentWeek} &amp; Sang tuần mới →</button>
+        </div>
+      `;
+
+      return html;
+    }
+
+    function renderStudentControlTab() {
+      const st = appState.student.state;
+      return `
+        <section class="card">
+          <h2 class="section-title" style="margin-bottom:4px;">Điều chỉnh lịch học trong tuần</h2>
+          <p class="section-desc" style="margin-bottom:18px;">Thay đổi ngày, phiên học hoặc quỹ thời gian hôm nay mà không cần nhập lại danh sách chủ đề.</p>
+
+          <div class="field-group">
+            <label class="field-label">Ngày thứ mấy sau buổi học</label>
+            <div class="day-grid">
+              ${[1, 2, 3, 4, 5, 6].map(d => `<button type="button" class="pill-btn ${st.currentDay === d ? 'active' : ''}" onclick="appState.student.state.currentDay=${d}; render();">Ngày ${d}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Trạng thái phiên trước</label>
+            <div class="option-grid">
+              ${[
+                { id: 'done', t: 'Đã xong', s: 'Đúng nhịp' },
+                { id: 'missed_one', t: 'Lỡ 1 phiên', s: 'Ưu tiên ôn bù' },
+                { id: 'missed_more', t: 'Lỡ >1 ngày', s: 'Ưu tiên học mới' }
+              ].map(o => `
+                <button type="button" class="option-card ${st.prevStatus === o.id ? 'active' : ''}" onclick="appState.student.state.prevStatus='${o.id}'; render();">
+                  <span class="option-card-title">${o.t}</span>
+                  <span class="option-card-sub">${o.s}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Quỹ thời gian hôm nay</label>
+            <div class="option-grid">
+              ${[
+                { m: 15, t: '15 phút', s: 'Rút gọn' },
+                { m: 30, t: '30 phút', s: '1 phiên chuẩn' },
+                { m: 60, t: '60 phút', s: '2 phiên × 30p' }
+              ].map(o => `
+                <button type="button" class="option-card ${st.timeBudget === o.m ? 'active' : ''}" onclick="appState.student.state.timeBudget=${o.m}; render();">
+                  <span class="option-card-title tabular">${o.t}</span>
+                  <span class="option-card-sub">${o.s}</span>
+                </button>
+              `).join('')}
+            </div>
+            ${st.timeBudget !== 60 ? `
+              <div class="segment-control" style="margin-top:10px;">
+                <button type="button" class="segment-btn ${st.selectedSession === 1 ? 'active' : ''}" onclick="appState.student.state.selectedSession=1; render();">Set 1 · Sáng (30p)</button>
+                <button type="button" class="segment-btn ${st.selectedSession === 2 ? 'active' : ''}" onclick="appState.student.state.selectedSession=2; render();">Set 2 · Tối (30p)</button>
+              </div>
+            ` : ''}
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full" onclick="appState.student.state.pendingTransition=null; appState.student.state.readyGatePending=false; appState.student.state.activeSessionPlan=generateActiveSessionPlan(appState.student.state); timer.sessionKey=null; appState.studentTab='today'; syncStudent(); render();">Cập nhật &amp; Vào học →</button>
+        </section>
+
+        <section class="card card-tight" style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <span class="section-desc">Muốn đi lại toàn bộ các bước thiết lập từ đầu?</span>
+          <button type="button" class="btn btn-sm" onclick="restartWeekWizardManually()">Thiết lập lại đề tuần này</button>
+        </section>
+      `;
+    }
+
+    function renderStudentProgressTab() {
+      const stu = appState.student;
+      const st = stu.state;
+      const w = st.currentWeek;
+      const info = getPartInfo(w);
+      const doc = computeStudentDoc(stu);
+      const weakList = getWeakListForTopics(w, st.topics, st.weakQuestions);
+      const archKeys = Object.keys(st.archivedWeeks || {}).map(Number).sort((a, b) => b - a);
+
+      const renderEditList = (sec, arr) => arr.length ? arr.map((t, i) => `
+        <div class="topic-3col-row">
+          <input type="text" class="input" value="${esc(t.title)}" oninput="appState.student.state.topics.${sec}[${i}].title=this.value; syncStudent();" />
+          <input type="number" min="1" max="25" class="input tabular" value="${t.count}" onchange="appState.student.state.topics.${sec}[${i}].count=clampNum(this.value,1,25); appState.student.state.activeSessionPlan=generateActiveSessionPlan(appState.student.state); syncStudent(); render();" />
+          <input type="number" min="1" max="50" class="input tabular" value="${t.startNum || 1}" onchange="appState.student.state.topics.${sec}[${i}].startNum=clampNum(this.value,1,50); appState.student.state.activeSessionPlan=generateActiveSessionPlan(appState.student.state); syncStudent(); render();" />
+          <button type="button" class="btn-icon" onclick="appState.student.state.topics.${sec}.splice(${i},1); appState.student.state.activeSessionPlan=generateActiveSessionPlan(appState.student.state); syncStudent(); render();">&times;</button>
+        </div>
+      `).join('') : `<p class="section-desc" style="margin-bottom:8px;">Chưa có chủ đề nào.</p>`;
+
+      return `
+        <div class="kpi-grid cols-3">
+          <div class="kpi-card"><div class="kpi-label">Phút hôm nay</div><div class="kpi-val tabular">${doc.todayMinutes}p</div></div>
+          <div class="kpi-card"><div class="kpi-label">Phút tuần này</div><div class="kpi-val tabular">${doc.weeklyMinutes}p</div></div>
+          <div class="kpi-card">
+            <div class="kpi-label">Phiên 30 phút đã xong</div>
+            <div class="kpi-val tabular">${doc.setsDoneCount} / 12 phiên</div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">Mỗi ngày 2 phiên × 6 ngày</div>
+          </div>
+        </div>
+
+        <section class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+            <h3 class="section-title" style="margin:0;">Tiến độ học hiện tại · Tuần ${w} (${info.label})</h3>
+            <button type="button" class="btn btn-sm" onclick="copyWeeklyReport()">Sao chép báo cáo tuần gửi giáo viên</button>
+          </div>
+          <div class="checklist-grid">
+            ${[1, 2, 3, 4, 5, 6].map(d => `
+              <div class="day-check-col">
+                <div class="day-check-label">Ngày ${d}</div>
+                <div class="check-cell ${st.setsDone[`d${d}_s1`] ? 'done' : ''}">${st.setsDone[`d${d}_s1`] ? '✓ ' : ''}Sáng (30p)</div>
+                <div class="check-cell ${st.setsDone[`d${d}_s2`] ? 'done' : ''}">${st.setsDone[`d${d}_s2`] ? '✓ ' : ''}Tối (30p)</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="card">
+          <h3 class="section-title" style="margin-bottom:10px;">Câu còn vấp (${weakList.length})</h3>
+          ${weakList.length ? weakList.map(item => `
+            <div class="group-row" style="background:var(--amber-soft); border-color:var(--amber-border);">
+              <span style="color:var(--amber-dark);"><strong>${esc(item.title)}</strong> · ${item.unit} ${item.num}</span>
+              <button type="button" class="btn btn-sm" onclick="toggleWeakQuestion('${item.key}')">Đã hết vấp</button>
+            </div>
+          `).join('') : `<p class="section-desc">Chưa có câu nào bị đánh dấu vấp trong tuần này.</p>`}
+        </section>
+
+        <section class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+            <div>
+              <h3 class="section-title">Đề bài tuần này (bản cá nhân)</h3>
+              <p class="section-desc">Chỉ lưu trên tài khoản của bạn, không ảnh hưởng các bạn khác.</p>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="studentResetToTeacherTemplate()">Khôi phục đề mẫu của giáo viên</button>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <strong style="font-size:13.5px;">Bài trên lớp</strong>
+            <button type="button" class="text-link" onclick="appState.student.state.topics.prep.push({id:genId('p'),title:'',count:4,startNum:1}); render();">+ Thêm</button>
+          </div>
+          <div class="topic-3col-header"><span>Tên chủ đề</span><span>Số câu hỏi</span><span>Từ câu hỏi số</span><span></span></div>
+          ${renderEditList('prep', st.topics.prep)}
+
+          <div style="display:flex; justify-content:space-between; margin:14px 0 6px; padding-top:12px; border-top:1px solid var(--border);">
+            <strong style="font-size:13.5px;">Bài về nhà</strong>
+            <button type="button" class="text-link" onclick="appState.student.state.topics.hw.push({id:genId('h'),title:'',count:3,startNum:1}); render();">+ Thêm</button>
+          </div>
+          ${st.topics.hw.length ? `<div class="topic-3col-header"><span>Tên chủ đề</span><span>Số câu hỏi</span><span>Từ câu hỏi số</span><span></span></div>` : ''}
+          ${renderEditList('hw', st.topics.hw)}
+        </section>
+
+        <section class="card">
+          <h3 class="section-title" style="margin-bottom:8px;">Lịch sử các tuần đã xong</h3>
+          ${archKeys.length ? archKeys.map(wk => {
+            const a = st.archivedWeeks[wk];
+            const names = [...(a.topics.prep || []), ...(a.topics.hw || [])].map(t => t.title).filter(Boolean).join(', ');
+            return `<div class="group-row"><span><strong>Tuần ${wk}</strong> (${getPartInfo(wk).label}): ${esc(names || 'Đã hoàn thành')}</span><span class="pill pill-teal">Tự động ôn giãn cách</span></div>`;
+          }).join('') : `<p class="section-desc">Chưa có tuần nào được lưu trữ. Khi bạn hoàn thành hết tuần hiện tại, dữ liệu sẽ nằm ở đây để tự nhắc ôn lại.</p>`}
+        </section>
+      `;
+    }
+
+    function renderStudentGuideTab() {
+      return `
+        <section class="card">
+          <h3 class="section-title" style="margin-bottom:6px;">1. Nguyên tắc tách 2 phiên qua giấc ngủ</h3>
+          <p class="section-desc" style="color:var(--text-secondary);">Thay vì ngồi học dồn 60 phút liền, hãy tách <strong>Set Tối (30p)</strong> nạp bài mới rồi ngủ một giấc, sau đó ôn lại ở <strong>Set Sáng (30p)</strong> hôm sau để não ghi nhớ dài hạn tốt nhất.</p>
+        </section>
+        <section class="card">
+          <h3 class="section-title" style="margin-bottom:6px;">2. Nhập số câu hỏi còn lại nếu bạn đã làm trước</h3>
+          <p class="section-desc" style="color:var(--text-secondary);">Ví dụ chủ đề có 15 câu, bạn đã tự làm 5 câu đầu và còn 6 câu tiếp theo: chỉ cần nhập <strong>Số câu hỏi: 6</strong> và <strong>Từ câu hỏi số: 6</strong>. Hệ thống sẽ chia đúng từ Câu 6 đến Câu 11.</p>
+        </section>
+        <section class="card">
+          <h3 class="section-title" style="margin-bottom:6px;">3. Đánh dấu câu vấp để tự nhắc ôn lại</h3>
+          <p class="section-desc" style="color:var(--text-secondary);">Câu nào còn ngập ngừng, hãy bấm <strong>Đánh dấu câu vấp</strong>. Các câu này sẽ tự động hiện lên ở buổi tổng ôn cuối tuần và ở các mốc ôn tuần cũ.</p>
+        </section>
+        <section class="card">
+          <h3 class="section-title" style="margin-bottom:6px;">4. Đồng bộ tự động khi đổi điện thoại</h3>
+          <p class="section-desc" style="color:var(--text-secondary);">Chỉ cần chọn đúng <strong>Lớp học</strong>, nhập đúng <strong>Họ và tên</strong> và <strong>3 số cuối SĐT</strong> trên bất kỳ thiết bị nào để khôi phục nguyên vẹn tiến độ của bạn.</p>
+        </section>
+      `;
+    }
+
+    // D. TEACHER DASHBOARD (4 TABS)
+    function renderTeacherShell() {
+      let body = '';
+      if (appState.teacherTab === 'students') body = renderTeacherStudentsTab();
+      else if (appState.teacherTab === 'classes') body = renderTeacherClassesTab();
+      else if (appState.teacherTab === 'templates') body = renderTeacherTemplatesTab();
+      else body = renderTeacherFirebaseTab();
+
+      return `
+        <header class="app-header">
+          <div class="header-inner">
+            <div class="header-top">
+              <div class="header-brand">
+                <h1 class="app-title">Bảng Quản Lý Giáo Viên</h1>
+                ${appState.classes.length ? `
+                  <select class="select" style="width:auto; min-height:36px; padding:4px 10px; font-size:13px;" onchange="appState.teacherClassId=this.value; render();">
+                    ${appState.classes.map(c => `<option value="${esc(c.id)}" ${c.id === appState.teacherClassId ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
+                  </select>
+                ` : ''}
+              </div>
+              <div class="header-actions">
+                ${renderConnectionPill()}
+                <button type="button" class="text-link" style="color:var(--text-secondary);" onclick="logout()">Đăng xuất</button>
+              </div>
+            </div>
+            <nav class="nav-tabs">
+              <button type="button" class="nav-tab ${appState.teacherTab === 'students' ? 'active' : ''}" onclick="appState.teacherTab='students'; render();">Theo dõi học viên</button>
+              <button type="button" class="nav-tab ${appState.teacherTab === 'classes' ? 'active' : ''}" onclick="appState.teacherTab='classes'; render();">Lớp học &amp; Danh sách</button>
+              <button type="button" class="nav-tab ${appState.teacherTab === 'templates' ? 'active' : ''}" onclick="appState.teacherTab='templates'; render();">Đề mẫu theo lớp &amp; tuần</button>
+              <button type="button" class="nav-tab ${appState.teacherTab === 'firebase' ? 'active' : ''}" onclick="appState.teacherTab='firebase'; render();">Cài đặt Firebase</button>
+            </nav>
+          </div>
+        </header>
+        <main class="main-container">${body}</main>
+      `;
+    }
+
+    function renderTeacherStudentsTab() {
+      const cls = appState.classes.find(c => c.id === appState.teacherClassId) || appState.classes[0];
+      if (!cls) {
+        return `
+          <section class="card" style="text-align:center; padding:32px 20px;">
+            <h2 class="section-title" style="margin-bottom:6px;">Chưa có lớp học nào trên Firebase</h2>
+            <p class="section-desc" style="margin-bottom:18px;">Bạn có thể khởi tạo nhanh 2 lớp mẫu (K1, K2) kèm đề mẫu chỉ với 1 chạm, hoặc tự tạo lớp mới.</p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="teacherSeedClassesToFirebase()">Khởi tạo nhanh 2 lớp mẫu (K1, K2) &amp; đề mẫu lên Firebase</button>
+              <button type="button" class="btn" onclick="appState.teacherTab='classes'; render();">Tự tạo lớp mới</button>
+            </div>
+          </section>
+        `;
+      }
+
+      const today = getTodayDateStr();
+      const q = slugifyName(appState.teacherSearch || '');
+      const allClassStudents = Object.values(appState.studentsMap || {})
+        .filter(s => s.classId === cls.id)
+        .sort((a, b) => (b.weeklyMinutes || 0) - (a.weeklyMinutes || 0));
+      const students = q
+        ? allClassStudents.filter(s => slugifyName(s.name).includes(q) || String(s.phone3 || '').includes(q))
+        : allClassStudents;
+
+      const activeTodayCount = allClassStudents.filter(s => s.lastStudyDate === today && (s.todayMinutes || 0) > 0).length;
+      const inactive2Days = allClassStudents.filter(s => daysBetween(s.lastStudyDate, today) >= 2).length;
+      const totalWeak = allClassStudents.reduce((sum, s) => sum + (s.weakCount || 0), 0);
+
+      return `
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Học viên lớp ${esc(cls.id)}</div><div class="kpi-val tabular">${allClassStudents.length}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Đã học hôm nay</div><div class="kpi-val tabular" style="color:var(--teal);">${activeTodayCount}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Nghỉ ≥ 2 ngày</div><div class="kpi-val tabular" style="color:${inactive2Days ? 'var(--danger)' : 'var(--text-primary)'};">${inactive2Days}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Tổng câu còn vấp</div><div class="kpi-val tabular" style="color:var(--amber-dark);">${totalWeak}</div></div>
+        </div>
+
+        <section class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+            <div>
+              <h2 class="section-title">Tiến độ học viên · ${esc(cls.name)}</h2>
+              <p class="section-desc">Cập nhật tự động theo thời gian thực khi học viên hoàn thành phiên học.</p>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <input id="teacher-search-input" type="text" class="input" style="width:190px; min-height:36px; padding:6px 10px; font-size:13px;" placeholder="Tìm tên hoặc 3 số SĐT..." value="${esc(appState.teacherSearch)}" oninput="handleTeacherSearch(this)" />
+              <button type="button" class="btn btn-sm" onclick="exportTeacherCsv()">Xuất file CSV</button>
+            </div>
+          </div>
+
+          ${students.length ? `
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Học viên</th>
+                    <th>Tuần</th>
+                    <th>Hôm nay / Tuần</th>
+                    <th>Phiên 30p đã xong</th>
+                    <th>Trạng thái</th>
+                    <th>Câu vấp</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${students.map(s => {
+                    const st = getActivityStatus(s, today);
+                    const minsToday = s.lastStudyDate === today ? (s.todayMinutes || 0) : 0;
+                    const pInfo = getPartInfo(s.currentWeek || 1);
+                    return `
+                      <tr>
+                        <td>
+                          <strong>${esc(s.name)}</strong>
+                          <div class="section-desc tabular" style="font-size:12px;">***${esc(s.phone3)}</div>
+                        </td>
+                        <td class="tabular">Tuần ${s.currentWeek || 1} <span class="section-desc" style="font-size:12px;">(${pInfo.label})</span></td>
+                        <td class="tabular"><strong>${minsToday}p</strong> / ${s.weeklyMinutes || 0}p</td>
+                        <td class="tabular">${s.setsDoneCount || 0} / 12 phiên</td>
+                        <td><span class="pill ${st.badge}">${st.label}</span></td>
+                        <td>
+                          ${s.weakCount ? `<span class="pill pill-amber tabular">${s.weakCount} câu</span>` : `<span class="section-desc">0</span>`}
+                        </td>
+                        <td style="text-align:right;">
+                          <button type="button" class="btn btn-sm" onclick="openStudentDetailModal('${esc(s.id)}')">Chi tiết</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : `
+            <p class="section-desc" style="padding:18px 0; text-align:center;">
+              ${allClassStudents.length ? 'Không tìm thấy học viên khớp với từ khóa.' : 'Chưa có học viên nào đăng nhập vào lớp này.'}
+            </p>
+          `}
+        </section>
+      `;
+    }
+
+    function handleTeacherSearch(inputEl) {
+      const pos = inputEl.selectionStart || inputEl.value.length;
+      appState.teacherSearch = inputEl.value;
+      render();
+      const el = document.getElementById('teacher-search-input');
+      if (el) {
+        el.focus();
+        try { el.setSelectionRange(pos, pos); } catch (e) {}
+      }
+    }
+
+    function renderTeacherClassesTab() {
+      const cls = appState.classes.find(c => c.id === appState.teacherClassId) || appState.classes[0];
+      const roster = (cls && cls.whitelist) ? cls.whitelist : [];
+
+      return `
+        <section class="card">
+          <h2 class="section-title" style="margin-bottom:4px;">Tạo lớp học mới</h2>
+          <p class="section-desc" style="margin-bottom:14px;">Mỗi lớp có bộ đề mẫu, danh sách học viên và bảng theo dõi riêng biệt.</p>
+          <form onsubmit="teacherCreateClass(event)" style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
+            <div style="flex:0 0 120px;">
+              <label class="field-label" for="new-cls-id">Mã lớp</label>
+              <input id="new-cls-id" type="text" class="input" placeholder="VD: K3" />
+            </div>
+            <div style="flex:1; min-width:200px;">
+              <label class="field-label" for="new-cls-name">Tên hiển thị</label>
+              <input id="new-cls-name" type="text" class="input" placeholder="VD: K3 — Tối T3/T6" />
+            </div>
+            <button type="submit" class="btn btn-primary">+ Tạo lớp</button>
+          </form>
+        </section>
+
+        ${cls ? `
+          <section class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+              <div>
+                <h2 class="section-title">Quyền truy cập · ${esc(cls.name)}</h2>
+                <p class="section-desc">Kiểm soát ai được phép đăng nhập vào lớp <strong>${esc(cls.id)}</strong>.</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-danger-ghost" onclick="teacherDeleteClass('${esc(cls.id)}')">Xóa lớp ${esc(cls.id)}</button>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <strong style="font-size:14px;">Giới hạn theo danh sách lớp (Whitelist)</strong>
+                <div class="section-desc">
+                  ${cls.whitelistEnabled
+                    ? 'Đang BẬT — Chỉ học viên có tên &amp; 3 số cuối SĐT trong danh sách dưới mới được vào lớp.'
+                    : 'Đang TẮT — Mọi học viên đều có thể tự nhập tên &amp; 3 số cuối SĐT để vào lớp.'}
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm ${cls.whitelistEnabled ? 'btn-primary' : ''}" onclick="teacherToggleWhitelist()">
+                ${cls.whitelistEnabled ? 'Đang BẬT' : 'Đang TẮT'}
+              </button>
+            </div>
+
+            <form onsubmit="teacherAddRosterStudent(event)" style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-bottom:16px;">
+              <div style="flex:1; min-width:180px;">
+                <label class="field-label" for="roster-name">Họ và tên học viên</label>
+                <input id="roster-name" type="text" class="input" placeholder="VD: Lan Chi" />
+              </div>
+              <div style="flex:0 0 140px;">
+                <label class="field-label" for="roster-phone3">3 số cuối SĐT</label>
+                <input id="roster-phone3" type="text" inputmode="numeric" maxlength="3" class="input tabular" placeholder="VD: 774" />
+              </div>
+              <button type="submit" class="btn btn-primary">+ Thêm vào danh sách</button>
+            </form>
+
+            <div class="field-group">
+              <label class="field-label" for="bulk-roster-input">Hoặc dán nhanh nhiều học viên (mỗi dòng: Tên - 3 số cuối SĐT)</label>
+              <textarea id="bulk-roster-input" class="textarea" style="min-height:80px;" placeholder="Minh Anh - 482&#10;Quốc Bảo - 315&#10;Lan Chi - 774"></textarea>
+              <div style="margin-top:8px;">
+                <button type="button" class="btn btn-sm" onclick="teacherBulkImportRoster()">Nhập nhanh danh sách</button>
+              </div>
+            </div>
+
+            <div>
+              <strong style="font-size:13.5px; display:block; margin-bottom:8px;">Danh sách được phép vào lớp (${roster.length})</strong>
+              ${roster.length ? roster.map((r, i) => `
+                <div class="group-row">
+                  <span><strong>${esc(r.name)}</strong> <span class="section-desc tabular">(***${esc(r.phone3)})</span></span>
+                  <button type="button" class="btn btn-sm btn-danger-ghost" onclick="teacherRemoveRoster(${i})">Xóa</button>
+                </div>
+              `).join('') : `<p class="section-desc">Danh sách đang trống.</p>`}
+            </div>
+          </section>
+        ` : ''}
+      `;
+    }
+
+    function renderTeacherTemplatesTab() {
+      const cls = appState.classes.find(c => c.id === appState.teacherClassId) || appState.classes[0];
+      if (!cls) {
+        return `<section class="card"><p class="section-desc">Hãy tạo ít nhất 1 lớp trước khi cài đặt đề mẫu.</p></section>`;
+      }
+
+      const w = appState.teacherTemplateWeek || 1;
+      const info = getPartInfo(w);
+      const tpl = getTeacherWeekTemplate(cls, w);
+
+      const renderTplRows = (key, list) => list.length ? list.map((t, i) => `
+        <div class="topic-3col-row">
+          <input type="text" class="input" value="${esc(t.title)}" placeholder="Tên chủ đề" oninput="getTeacherWeekTemplate(appState.classes.find(c=>c.id==='${esc(cls.id)}'), ${w}).${key}[${i}].title=this.value" />
+          <input type="number" min="1" max="25" class="input tabular" value="${t.count}" onchange="getTeacherWeekTemplate(appState.classes.find(c=>c.id==='${esc(cls.id)}'), ${w}).${key}[${i}].count=clampNum(this.value,1,25); render();" />
+          <input type="number" min="1" max="50" class="input tabular" value="${t.startNum || 1}" onchange="getTeacherWeekTemplate(appState.classes.find(c=>c.id==='${esc(cls.id)}'), ${w}).${key}[${i}].startNum=clampNum(this.value,1,50); render();" />
+          <button type="button" class="btn-icon" onclick="getTeacherWeekTemplate(appState.classes.find(c=>c.id==='${esc(cls.id)}'), ${w}).${key}.splice(${i},1); render();" title="Xóa">&times;</button>
+        </div>
+      `).join('') : `<p class="section-desc" style="margin-bottom:8px;">Chưa có chủ đề mẫu nào.</p>`;
+
+      return `
+        <section class="card">
+          <h2 class="section-title" style="margin-bottom:4px;">Đề mẫu cho lớp ${esc(cls.name)}</h2>
+          <p class="section-desc" style="margin-bottom:14px;">Học viên có thể bấm <strong>Lấy đề mẫu của giáo viên</strong> khi thiết lập tuần (hoặc khôi phục lại bất kỳ lúc nào) mà không ảnh hưởng đến nhau.</p>
+
+          <div class="week-group-label">Tuần 1–3 · Speaking Part 1</div>
+          <div class="week-grid">
+            ${[1, 2, 3].map(wk => `<button type="button" class="pill-btn ${w === wk ? 'active' : ''}" onclick="appState.teacherTemplateWeek=${wk}; render();">Tuần ${wk}</button>`).join('')}
+          </div>
+          <div class="week-group-label">Tuần 4–6 · Speaking Part 3</div>
+          <div class="week-grid">
+            ${[4, 5, 6].map(wk => `<button type="button" class="pill-btn ${w === wk ? 'active' : ''}" onclick="appState.teacherTemplateWeek=${wk}; render();">Tuần ${wk}</button>`).join('')}
+          </div>
+          <div class="week-group-label">Tuần 7–11 · Speaking Part 2 (Cue Card)</div>
+          <div class="week-grid">
+            ${[7, 8, 9, 10, 11].map(wk => `<button type="button" class="pill-btn ${w === wk ? 'active' : ''}" onclick="appState.teacherTemplateWeek=${wk}; render();">Tuần ${wk}</button>`).join('')}
+          </div>
+        </section>
+
+        <section class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+            <h3 class="section-title" style="margin:0;">Nội dung Tuần ${w} · ${info.label}</h3>
+            <button type="button" class="btn btn-primary btn-sm" onclick="teacherSaveTemplate()">Lưu đề mẫu Tuần ${w}</button>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <strong style="font-size:13.5px;">Bài tập trên lớp (Prep)</strong>
+            <button type="button" class="text-link" onclick="getTeacherWeekTemplate(appState.classes.find(c=>c.id==='${esc(cls.id)}'), ${w}).prepTopics.push({id:genId('tp'),title:'',count:5,startNum:1}); render();">+ Thêm chủ đề</button>
+          </div>
+          <div class="topic-3col-header"><span>Tên chủ đề</span><span>Số câu hỏi</span><span>Từ câu hỏi số</span><span></span></div>
+          ${renderTplRows('prepTopics', tpl.prepTopics)}
+
+          <div style="display:flex; justify-content:space-between; margin:16px 0 6px; padding-top:12px; border-top:1px solid var(--border);">
+            <strong style="font-size:13.5px;">Bài tập về nhà (Chủ đề mới)</strong>
+            <button type="button" class="text-link" onclick="getTeacherWeekTemplate(appState.classes.find(c=>c.id==='${esc(cls.id)}'), ${w}).hwTopics.push({id:genId('th'),title:'',count:4,startNum:1}); render();">+ Thêm chủ đề</button>
+          </div>
+          ${tpl.hwTopics.length ? `<div class="topic-3col-header"><span>Tên chủ đề</span><span>Số câu hỏi</span><span>Từ câu hỏi số</span><span></span></div>` : ''}
+          ${renderTplRows('hwTopics', tpl.hwTopics)}
+        </section>
+      `;
+    }
+
+    function renderTeacherFirebaseTab() {
+      const savedTemp = localStorage.getItem(TEMP_FB_CONFIG_KEY) || '';
+      const totalClasses = appState.classes.length;
+      const totalStudents = Object.keys(appState.studentsMap || {}).length;
+      return `
+        <div class="kpi-grid cols-3">
+          <div class="kpi-card"><div class="kpi-label">Project Firebase</div><div class="kpi-val" style="font-size:15px;">${esc(fb.projectId || 'Chưa kết nối')}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Số lớp trên Cloud</div><div class="kpi-val tabular">${totalClasses}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Số hồ sơ học viên</div><div class="kpi-val tabular">${totalStudents}</div></div>
+        </div>
+
+        <section class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+            <div>
+              <h2 class="section-title">Trạng thái kết nối Firebase Firestore</h2>
+              <p class="section-desc">
+                ${fb.connected
+                  ? `Đang kết nối Project: <strong>${esc(fb.projectId)}</strong> (${fb.source === 'hardcoded' ? 'Đã gắn sẵn trong file HTML' : 'Cấu hình thử nghiệm trên trình duyệt'}).`
+                  : 'Chưa có Firebase Config — ứng dụng đang chạy ở Chế độ dùng thử cục bộ (localStorage).'}
+              </p>
+            </div>
+            ${renderConnectionPill()}
+          </div>
+
+          ${fb.errorText ? `<div class="error-msg">Chẩn đoán lỗi: ${esc(fb.errorText)}</div>` : ''}
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="teacherSeedClassesToFirebase()" ${!fb.connected ? 'disabled' : ''}>Khởi tạo nhanh 2 lớp mẫu (K1, K2) &amp; đề mẫu lên Firebase</button>
+          </div>
+
+          ${fb.source !== 'hardcoded' ? `
+            <div class="field-group" style="padding-top:14px; border-top:1px solid var(--border);">
+              <label class="field-label" for="fb-config-input">Dán nhanh Firebase Config để test trên trình duyệt này</label>
+              <textarea id="fb-config-input" class="textarea" placeholder='{"apiKey": "...", "projectId": "..."}'>${esc(savedTemp)}</textarea>
+              <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="teacherSaveTempFirebaseConfig()">Lưu &amp; Kết nối thử</button>
+                ${savedTemp ? `<button type="button" class="btn btn-sm btn-danger-ghost" onclick="teacherResetTempFirebaseConfig()">Xóa cấu hình tạm</button>` : ''}
+              </div>
+            </div>
+          ` : ''}
+
+          <div style="padding-top:14px; border-top:1px solid var(--border);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; flex-wrap:wrap;">
+              <strong>Firestore Security Rules (Dán vào mục Firestore Database → Rules)</strong>
+              <button type="button" class="btn btn-sm btn-primary" onclick="copyText(FIRESTORE_RULES_SNIPPET, 'Đã sao chép Firestore Security Rules!')">Sao chép Rules</button>
+            </div>
+            <div class="code-block">${esc(FIRESTORE_RULES_SNIPPET)}</div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 11. BOOTSTRAP ON WINDOW LOAD
+    // =========================================================================
+    window.onload = async function () {
+      await initFirebaseAndListeners();
+
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (raw) {
+          const sess = JSON.parse(raw);
+          if (sess.role === 'teacher') {
+            appState.role = 'teacher';
+            if (appState.classes.length) appState.teacherClassId = appState.classes[0].id;
+          } else if (sess.role === 'student' && sess.id) {
+            const existing = appState.studentsMap[sess.id];
+            const st = existing && existing.state
+              ? { ...createEmptyStudentState(1), ...existing.state }
+              : createEmptyStudentState(1);
+            appState.role = 'student';
+            appState.student = {
+              id: sess.id,
+              classId: sess.classId,
+              name: sess.name,
+              phone3: sess.phone3,
+              lastStudyDate: existing ? existing.lastStudyDate : '',
+              state: st
+            };
+            if (!st.weekSetupDone) initWizardDraftFromState(st);
+          }
+        }
+      } catch (e) {}
+
+      render();
+    };
+  </script>
+</body>
+</html>
