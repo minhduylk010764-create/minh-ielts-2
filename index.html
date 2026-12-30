@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Lộ Trình Luyện Nói IELTS 4.0 → 5.5</title>
   <!-- Firebase Compat SDK v10.14.1 (App + Cloud Firestore) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -3706,6 +3709,7 @@ service cloud.firestore {
                 <button type="submit" class="btn btn-dark btn-full">Vào bảng quản lý</button>
               </form>
             `}
+            <div style="margin-top:14px; font-size:11.5px; color:var(--text-muted); text-align:center;">Phiên bản cập nhật: 30/12/2026 (v2.6)</div>
           </div>
         </div>
       `;
@@ -4390,31 +4394,6 @@ service cloud.firestore {
           </div>
           ${renderEditList('hw', st.topics.hw || [])}
           <button type="button" class="btn btn-sm" onclick="appState.student.state.topics.hw.push({id:genId('h'),title:'',count:4,questionsText:''}); render();">+ Thêm chủ đề về nhà</button>
-        </section>
-
-        <section class="card">
-          <h2 class="section-title" style="margin-bottom:4px;">Danh sách đề tuần ${st.currentWeek}</h2>
-          <p class="section-desc" style="margin-bottom:14px;">Bạn có thể cập nhật lại tên chủ đề, <strong>Số câu hỏi</strong> hoặc <strong>Từ câu hỏi số</strong> bất cứ lúc nào.</p>
-
-          <div style="font-size:13px; font-weight:700; margin-bottom:8px; color:var(--teal);">1. Bài tập chuẩn bị trên lớp</div>
-          <div class="topic-3col-header">
-            <div>Tên chủ đề</div>
-            <div>Số câu hỏi</div>
-            <div>Từ câu hỏi số</div>
-            <div></div>
-          </div>
-          ${renderEditList('prep', st.topics.prep || [])}
-          <button type="button" class="btn btn-sm" style="margin-bottom:18px;" onclick="appState.student.state.topics.prep.push({id:genId('p'),title:'',count:5,startNum:1}); render();">+ Thêm chủ đề trên lớp</button>
-
-          <div style="font-size:13px; font-weight:700; margin-bottom:8px; color:var(--blue);">2. Bài tập về nhà (Chủ đề mới)</div>
-          <div class="topic-3col-header">
-            <div>Tên chủ đề</div>
-            <div>Số câu hỏi</div>
-            <div>Từ câu hỏi số</div>
-            <div></div>
-          </div>
-          ${renderEditList('hw', st.topics.hw || [])}
-          <button type="button" class="btn btn-sm" onclick="appState.student.state.topics.hw.push({id:genId('h'),title:'',count:4,startNum:1}); render();">+ Thêm chủ đề về nhà</button>
         </section>
 
         <section class="card">
