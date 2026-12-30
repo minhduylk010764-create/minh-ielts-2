@@ -526,9 +526,9 @@
     .option-card.active .option-card-title { color: var(--teal-hover); }
     .option-card-sub { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
 
-    .topic-3col-header {
+    .topic-2col-header {
       display: grid;
-      grid-template-columns: 1fr 96px 112px 38px;
+      grid-template-columns: 1fr 112px 38px;
       gap: 8px;
       font-size: 11.5px;
       font-weight: 600;
@@ -536,16 +536,94 @@
       margin-bottom: 6px;
       padding: 0 2px;
     }
-    .topic-3col-row {
+    .topic-item-block {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .topic-item-block:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .topic-2col-row {
       display: grid;
-      grid-template-columns: 1fr 96px 112px 38px;
+      grid-template-columns: 1fr 112px 38px;
       gap: 8px;
       align-items: center;
-      margin-bottom: 10px;
     }
+    .topic-detail-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      padding-left: 2px;
+      flex-wrap: wrap;
+    }
+    .topic-detail-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .topic-detail-textarea {
+      width: 100%;
+      min-height: 86px;
+      padding: 8px 10px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      resize: vertical;
+      outline: none;
+    }
+    .topic-detail-textarea:focus { border-color: var(--teal); }
     @media (max-width: 460px) {
-      .topic-3col-header { grid-template-columns: 1fr 78px 92px 36px; gap: 6px; font-size: 11px; }
-      .topic-3col-row { grid-template-columns: 1fr 78px 92px 36px; gap: 6px; }
+      .topic-2col-header { grid-template-columns: 1fr 88px 36px; gap: 6px; font-size: 11px; }
+      .topic-2col-row { grid-template-columns: 1fr 88px 36px; gap: 6px; }
+    }
+
+    .question-detail-list {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .question-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+    .question-detail-item.is-weak-item {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: 6px;
+      padding: 5px 8px;
+    }
+    .q-num-badge {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+    .question-detail-item.is-weak-item .q-num-badge {
+      background: #FEF3C7;
+      color: var(--amber-dark);
     }
 
     .ready-gate {
@@ -1193,32 +1271,32 @@ service cloud.firestore {
           weeklyTemplates: {
             "1": {
               prepTopics: [
-                { id: 'tp_1', title: 'Hometown', count: 6, startNum: 1 },
-                { id: 'tp_2', title: 'Study & Work', count: 3, startNum: 1 },
-                { id: 'tp_3', title: 'Daily Routine', count: 6, startNum: 1 }
+                { id: 'tp_1', title: 'Hometown', count: 6, questionsText: '' },
+                { id: 'tp_2', title: 'Study & Work', count: 3, questionsText: '' },
+                { id: 'tp_3', title: 'Daily Routine', count: 6, questionsText: '' }
               ],
               hwTopics: [
-                { id: 'th_1', title: 'Hobbies', count: 4, startNum: 1 }
+                { id: 'th_1', title: 'Hobbies', count: 4, questionsText: '' }
               ]
             },
             "4": {
               prepTopics: [
-                { id: 'tp_4a', title: 'Technology & Society', count: 6, startNum: 1 },
-                { id: 'tp_4b', title: 'Online Learning', count: 5, startNum: 1 },
-                { id: 'tp_4c', title: 'Social Media', count: 4, startNum: 1 }
+                { id: 'tp_4a', title: 'Technology & Society', count: 6, questionsText: '' },
+                { id: 'tp_4b', title: 'Online Learning', count: 5, questionsText: '' },
+                { id: 'tp_4c', title: 'Social Media', count: 4, questionsText: '' }
               ],
               hwTopics: [
-                { id: 'th_4a', title: 'Environment', count: 4, startNum: 1 }
+                { id: 'th_4a', title: 'Environment', count: 4, questionsText: '' }
               ]
             },
             "7": {
               prepTopics: [
-                { id: 'tp_7a', title: 'Describe a Person', count: 5, startNum: 1 },
-                { id: 'tp_7b', title: 'Describe a Place', count: 5, startNum: 1 },
-                { id: 'tp_7c', title: 'Describe an Event', count: 5, startNum: 1 }
+                { id: 'tp_7a', title: 'Describe a Person', count: 5, questionsText: '' },
+                { id: 'tp_7b', title: 'Describe a Place', count: 5, questionsText: '' },
+                { id: 'tp_7c', title: 'Describe an Event', count: 5, questionsText: '' }
               ],
               hwTopics: [
-                { id: 'th_7a', title: 'Describe an Object', count: 3, startNum: 1 }
+                { id: 'th_7a', title: 'Describe an Object', count: 3, questionsText: '' }
               ]
             }
           },
@@ -1290,11 +1368,11 @@ service cloud.firestore {
         selectedSession: 2,
         topics: {
           prep: [
-            { id: 'p_ma1', title: 'Hometown', count: 6, startNum: 1 },
-            { id: 'p_ma2', title: 'Study & Work', count: 3, startNum: 1 },
-            { id: 'p_ma3', title: 'Daily Routine', count: 6, startNum: 1 }
+            { id: 'p_ma1', title: 'Hometown', count: 6, questionsText: '' },
+            { id: 'p_ma2', title: 'Study & Work', count: 3, questionsText: '' },
+            { id: 'p_ma3', title: 'Daily Routine', count: 6, questionsText: '' }
           ],
-          hw: [{ id: 'h_ma1', title: 'Hobbies', count: 4, startNum: 1 }]
+          hw: [{ id: 'h_ma1', title: 'Hobbies', count: 4, questionsText: '' }]
         },
         setsDone: { d1_s1: true, d1_s2: true, d2_s1: true, d2_s2: true, d3_s1: true },
         weakQuestions: { '1::prep::p_ma1::4': true, '1::prep::p_ma2::2': true },
@@ -1311,10 +1389,10 @@ service cloud.firestore {
         selectedSession: 2,
         topics: {
           prep: [
-            { id: 'p_qb1', title: 'Hometown', count: 6, startNum: 1 },
-            { id: 'p_qb2', title: 'Study & Work', count: 3, startNum: 1 }
+            { id: 'p_qb1', title: 'Hometown', count: 6, questionsText: '' },
+            { id: 'p_qb2', title: 'Study & Work', count: 3, questionsText: '' }
           ],
-          hw: [{ id: 'h_qb1', title: 'Hobbies', count: 4, startNum: 1 }]
+          hw: [{ id: 'h_qb1', title: 'Hobbies', count: 4, questionsText: '' }]
         },
         setsDone: { d1_s1: true, d1_s2: true, d2_s1: true },
         weakQuestions: { '1::prep::p_qb1::5': true },
@@ -1331,10 +1409,10 @@ service cloud.firestore {
         selectedSession: 1,
         topics: {
           prep: [
-            { id: 'p_gh1', title: 'Describe a Person', count: 4, startNum: 1 },
-            { id: 'p_gh2', title: 'Describe a Place', count: 3, startNum: 1 }
+            { id: 'p_gh1', title: 'Describe a Person', count: 4, questionsText: '' },
+            { id: 'p_gh2', title: 'Describe a Place', count: 3, questionsText: '' }
           ],
-          hw: [{ id: 'h_gh1', title: 'Describe an Object', count: 3, startNum: 1 }]
+          hw: [{ id: 'h_gh1', title: 'Describe an Object', count: 3, questionsText: '' }]
         },
         setsDone: { d1_s1: true, d1_s2: true },
         weakQuestions: { '7::prep::p_gh1::3': true },
@@ -1394,6 +1472,7 @@ service cloud.firestore {
       wizardStep: 0, // 0 (Intro) | 1 | 2 | 3 | 4 | 5 (Ready Gate)
       wizardDraft: null,
       openWeakBlocks: {},
+      openTopicDetails: {},
 
       // Teacher context
       teacherTab: 'students', // 'students' | 'classes' | 'templates' | 'firebase'
@@ -1485,10 +1564,10 @@ service cloud.firestore {
     // 3B. VOICE RECORDER ENGINE (PAUSE/RESUME + UNDO LAST SEGMENT + MP3 + FIRESTORE)
     // =========================================================================
     const MAX_RECORD_SEC = 20 * 60; // Tối đa 20 phút
-    const TARGET_SAMPLE_RATE = 16000;
+    const TARGET_SAMPLE_RATE = 32000; // Chuẩn MPEG-1 32kHz (tương thích tuyệt đối Safari/iOS/Android/PC)
     const CHUNK_BASE64_SIZE = 550000; // ~550KB mỗi mảnh (an toàn dưới giới hạn 1MB Firestore)
     const demoAudioMemoryStore = {}; // Lưu tạm khi chạy chế độ Demo cục bộ
-    const loadedAudioUrlCache = {};  // Cache URL phát âm thanh đã tải về máy
+    const loadedAudioCache = {};     // Cache đầy đủ { url, dataUrl, wavUrl, blob, bytes, base64, mime, ext }
 
     const recState = {
       planKey: '',
@@ -1502,6 +1581,7 @@ service cloud.firestore {
       audioCtx: null,
       sourceNode: null,
       processorNode: null,
+      gainNode: null,
       uiTickId: null
     };
 
@@ -1512,6 +1592,33 @@ service cloud.firestore {
 
     function getCurrentRecDocId(studentId, plan) {
       return `${studentId}_${getCurrentRecSlotKey(plan)}`;
+    }
+
+    function normalizeAudioMime(mime, bytes) {
+      // Nhận diện định dạng thực tế qua header nhị phân (magic bytes) để tránh lỗi sai MIME trên Safari
+      if (bytes && bytes.length >= 4) {
+        if (bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46) {
+          return { mime: 'audio/wav', ext: 'wav' };
+        }
+        if (
+          (bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33) ||
+          (bytes[0] === 0xFF && (bytes[1] & 0xE0) === 0xE0)
+        ) {
+          return { mime: 'audio/mpeg', ext: 'mp3' };
+        }
+        if (bytes[0] === 0x4F && bytes[1] === 0x67 && bytes[2] === 0x67 && bytes[3] === 0x53) {
+          return { mime: 'audio/ogg', ext: 'ogg' };
+        }
+        if (bytes[0] === 0x1A && bytes[1] === 0x45 && bytes[2] === 0xDF && bytes[3] === 0xA3) {
+          return { mime: 'audio/webm', ext: 'webm' };
+        }
+      }
+      const lower = String(mime || '').toLowerCase();
+      if (lower.includes('wav')) return { mime: 'audio/wav', ext: 'wav' };
+      if (lower.includes('ogg')) return { mime: 'audio/ogg', ext: 'ogg' };
+      if (lower.includes('webm')) return { mime: 'audio/webm', ext: 'webm' };
+      // Chuẩn hóa audio/mp3 (Safari không nhận trên Blob URL) -> audio/mpeg (chuẩn IANA)
+      return { mime: 'audio/mpeg', ext: 'mp3' };
     }
 
     function syncRecStateWithPlan(plan) {
@@ -1543,6 +1650,10 @@ service cloud.firestore {
         recState.processorNode.onaudioprocess = null;
         recState.processorNode = null;
       }
+      if (recState.gainNode) {
+        try { recState.gainNode.disconnect(); } catch (e) {}
+        recState.gainNode = null;
+      }
       if (recState.sourceNode) {
         try { recState.sourceNode.disconnect(); } catch (e) {}
         recState.sourceNode = null;
@@ -1571,8 +1682,9 @@ service cloud.firestore {
       recState.statusNote = '';
     }
 
-    function downsampleTo16kInt16(float32Buffer, inputRate) {
-      if (inputRate <= TARGET_SAMPLE_RATE) {
+    function resampleToTargetInt16(float32Buffer, inputRate) {
+      if (!float32Buffer || !float32Buffer.length) return new Int16Array(0);
+      if (inputRate === TARGET_SAMPLE_RATE) {
         const out = new Int16Array(float32Buffer.length);
         for (let i = 0; i < float32Buffer.length; i++) {
           const s = Math.max(-1, Math.min(1, float32Buffer[i]));
@@ -1580,24 +1692,18 @@ service cloud.firestore {
         }
         return out;
       }
+      // Nội suy tuyến tính hỗ trợ cả giảm tần số (48kHz -> 32kHz) lẫn tăng tần số (tai nghe Bluetooth 16kHz -> 32kHz)
       const ratio = inputRate / TARGET_SAMPLE_RATE;
-      const newLen = Math.round(float32Buffer.length / ratio);
+      const newLen = Math.floor(float32Buffer.length / ratio);
       const out = new Int16Array(newLen);
-      let offsetResult = 0;
-      let offsetBuffer = 0;
-      while (offsetResult < newLen) {
-        const nextOffsetBuffer = Math.round((offsetResult + 1) * ratio);
-        let accum = 0;
-        let count = 0;
-        for (let i = offsetBuffer; i < nextOffsetBuffer && i < float32Buffer.length; i++) {
-          accum += float32Buffer[i];
-          count++;
-        }
-        const avg = count ? (accum / count) : 0;
-        const clamped = Math.max(-1, Math.min(1, avg));
-        out[offsetResult] = clamped < 0 ? clamped * 0x8000 : clamped * 0x7FFF;
-        offsetResult++;
-        offsetBuffer = nextOffsetBuffer;
+      for (let i = 0; i < newLen; i++) {
+        const pos = i * ratio;
+        const idx = Math.floor(pos);
+        const frac = pos - idx;
+        const s0 = float32Buffer[idx] || 0;
+        const s1 = float32Buffer[Math.min(idx + 1, float32Buffer.length - 1)] || 0;
+        const s = Math.max(-1, Math.min(1, s0 + (s1 - s0) * frac));
+        out[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
       }
       return out;
     }
@@ -1632,13 +1738,15 @@ service cloud.firestore {
           if (audioCtx.state === 'suspended') await audioCtx.resume();
           const sourceNode = audioCtx.createMediaStreamSource(stream);
           const processorNode = audioCtx.createScriptProcessor(4096, 1, 1);
+          const gainNode = audioCtx.createGain();
+          gainNode.gain.value = 0; // Tránh vọng tiếng micro ra loa trong khi vẫn giữ sự kiện thu âm chạy trên Safari
 
           processorNode.onaudioprocess = (ev) => {
             if (recState.status !== 'recording') return;
             const seg = recState.segments[recState.segments.length - 1];
             if (!seg) return;
             const input = ev.inputBuffer.getChannelData(0);
-            const pcm16 = downsampleTo16kInt16(input, audioCtx.sampleRate);
+            const pcm16 = resampleToTargetInt16(input, audioCtx.sampleRate);
             seg.pcmParts.push(pcm16);
             seg.sampleCount += pcm16.length;
             recomputeRecTotalSec();
@@ -1649,12 +1757,14 @@ service cloud.firestore {
           };
 
           sourceNode.connect(processorNode);
-          processorNode.connect(audioCtx.destination);
+          processorNode.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
 
           recState.stream = stream;
           recState.audioCtx = audioCtx;
           recState.sourceNode = sourceNode;
           recState.processorNode = processorNode;
+          recState.gainNode = gainNode;
         } else if (recState.audioCtx.state === 'suspended') {
           await recState.audioCtx.resume();
         }
@@ -1748,6 +1858,32 @@ service cloud.firestore {
       return new Blob([buffer], { type: 'audio/wav' });
     }
 
+    function decodeAudioCompat(audioCtx, arrayBuffer) {
+      return new Promise((resolve, reject) => {
+        try {
+          const p = audioCtx.decodeAudioData(arrayBuffer, resolve, reject);
+          if (p && typeof p.then === 'function') p.then(resolve, reject);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function audioBufferToWavBlob(audioBuffer) {
+      const numCh = audioBuffer.numberOfChannels || 1;
+      const len = audioBuffer.length;
+      const rate = audioBuffer.sampleRate || 32000;
+      const pcm = new Int16Array(len);
+      const ch0 = audioBuffer.getChannelData(0);
+      const ch1 = numCh > 1 ? audioBuffer.getChannelData(1) : null;
+      for (let i = 0; i < len; i++) {
+        const sample = ch1 ? (ch0[i] + ch1[i]) * 0.5 : ch0[i];
+        const s = Math.max(-1, Math.min(1, sample));
+        pcm[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+      }
+      return encodeWavFallback(pcm, rate);
+    }
+
     async function encodeSegmentsToMp3Async(segments, onProgress) {
       let totalSamples = 0;
       segments.forEach(s => { totalSamples += s.sampleCount; });
@@ -1760,32 +1896,48 @@ service cloud.firestore {
         });
       });
 
-      if (typeof window.lamejs === 'undefined' || !window.lamejs.Mp3Encoder) {
-        if (onProgress) onProgress(100);
-        return { blob: encodeWavFallback(merged, TARGET_SAMPLE_RATE), mime: 'audio/wav', ext: 'wav' };
-      }
+      if (typeof window.lamejs !== 'undefined' && window.lamejs.Mp3Encoder) {
+        try {
+          // Chuẩn MPEG-1 Layer 3: 32kHz mono 48kbps (~360KB/phút, giọng rõ và Safari/iOS phát ổn định)
+          const encoder = new window.lamejs.Mp3Encoder(1, TARGET_SAMPLE_RATE, 48);
+          const mp3Chunks = [];
+          const blockSize = 1152;
+          const batchFrames = 40;
+          let totalMp3Bytes = 0;
 
-      const encoder = new window.lamejs.Mp3Encoder(1, TARGET_SAMPLE_RATE, 32); // 32kbps mono 16kHz (~240KB/phút)
-      const mp3Chunks = [];
-      const blockSize = 1152;
-      const batchFrames = 40; // ~46080 mẫu (~2.8s audio) mỗi lượt để không đơ giao diện
+          for (let i = 0; i < merged.length; i += blockSize * batchFrames) {
+            const end = Math.min(merged.length, i + blockSize * batchFrames);
+            for (let j = i; j < end; j += blockSize) {
+              const slice = merged.subarray(j, Math.min(end, j + blockSize));
+              const mp3buf = encoder.encodeBuffer(slice);
+              if (mp3buf && mp3buf.length > 0) {
+                const u8 = new Uint8Array(mp3buf);
+                mp3Chunks.push(u8);
+                totalMp3Bytes += u8.length;
+              }
+            }
+            if (onProgress) onProgress(Math.min(99, Math.round((end / merged.length) * 100)));
+            await new Promise(r => setTimeout(r, 0));
+          }
 
-      for (let i = 0; i < merged.length; i += blockSize * batchFrames) {
-        const end = Math.min(merged.length, i + blockSize * batchFrames);
-        for (let j = i; j < end; j += blockSize) {
-          const slice = merged.subarray(j, Math.min(end, j + blockSize));
-          const mp3buf = encoder.encodeBuffer(slice);
-          if (mp3buf.length > 0) mp3Chunks.push(new Uint8Array(mp3buf));
+          const tail = encoder.flush();
+          if (tail && tail.length > 0) {
+            const u8Tail = new Uint8Array(tail);
+            mp3Chunks.push(u8Tail);
+            totalMp3Bytes += u8Tail.length;
+          }
+
+          if (totalMp3Bytes > 128) {
+            if (onProgress) onProgress(100);
+            return { blob: new Blob(mp3Chunks, { type: 'audio/mpeg' }), mime: 'audio/mpeg', ext: 'mp3' };
+          }
+        } catch (err) {
+          // Nếu bộ nén MP3 gặp sự cố, tự động chuyển sang WAV chuẩn để không làm mất bài của học viên
         }
-        if (onProgress) onProgress(Math.min(99, Math.round((end / merged.length) * 100)));
-        await new Promise(r => setTimeout(r, 0));
       }
 
-      const tail = encoder.flush();
-      if (tail.length > 0) mp3Chunks.push(new Uint8Array(tail));
       if (onProgress) onProgress(100);
-
-      return { blob: new Blob(mp3Chunks, { type: 'audio/mp3' }), mime: 'audio/mp3', ext: 'mp3' };
+      return { blob: encodeWavFallback(merged, TARGET_SAMPLE_RATE), mime: 'audio/wav', ext: 'wav' };
     }
 
     function blobToBase64(blob) {
@@ -1801,12 +1953,13 @@ service cloud.firestore {
       });
     }
 
-    function base64ToBlob(base64, mime) {
-      const binStr = atob(base64);
+    function base64ToUint8Array(base64) {
+      const clean = String(base64 || '').replace(/\s+/g, '');
+      const binStr = atob(clean);
       const len = binStr.length;
       const bytes = new Uint8Array(len);
       for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
-      return new Blob([bytes], { type: mime || 'audio/mp3' });
+      return bytes;
     }
 
     async function uploadRecordingChunked(recId, meta, blob, onProgress) {
@@ -1838,20 +1991,25 @@ service cloud.firestore {
 
         await fb.db.collection('recordings').doc(recId).set(fullMeta);
       } else {
-        demoAudioMemoryStore[recId] = { meta: fullMeta, blob };
+        demoAudioMemoryStore[recId] = { meta: fullMeta, blob, base64: b64 };
         if (onProgress) onProgress(100);
       }
-      return fullMeta;
+      return { savedMeta: fullMeta, base64: b64 };
     }
 
-    async function loadRecordingBlob(recId, mime) {
-      if (loadedAudioUrlCache[recId]) return loadedAudioUrlCache[recId];
+    async function loadRecordingData(recId, hintMime) {
+      if (loadedAudioCache[recId]) return loadedAudioCache[recId];
 
+      let rawBase64 = '';
+      let rawMime = hintMime || 'audio/mpeg';
+      let bytes = null;
       let blob = null;
+
       if (fb.connected && fb.db) {
         const metaSnap = await fb.db.collection('recordings').doc(recId).get();
         if (!metaSnap.exists) throw new Error('Không tìm thấy tệp ghi âm trên máy chủ.');
         const meta = metaSnap.data();
+        rawMime = meta.mime || rawMime;
         const total = meta.totalChunks || 1;
         const parts = [];
         for (let i = 0; i < total; i++) {
@@ -1859,22 +2017,107 @@ service cloud.firestore {
           if (!cSnap.exists) throw new Error('Tệp ghi âm bị thiếu mảnh dữ liệu.');
           parts.push(cSnap.data().data || '');
         }
-        blob = base64ToBlob(parts.join(''), meta.mime || mime || 'audio/mp3');
+        rawBase64 = parts.join('');
+        if (!rawBase64) throw new Error('Tệp ghi âm bị rỗng (0 byte).');
+        bytes = base64ToUint8Array(rawBase64);
       } else if (demoAudioMemoryStore[recId]) {
-        blob = demoAudioMemoryStore[recId].blob;
+        const entry = demoAudioMemoryStore[recId];
+        rawMime = (entry.meta && entry.meta.mime) || rawMime;
+        rawBase64 = entry.base64 || await blobToBase64(entry.blob);
+        bytes = base64ToUint8Array(rawBase64);
       } else {
         throw new Error('Bản ghi âm mẫu chỉ khả dụng trong phiên hiện tại khi dùng chế độ Demo.');
       }
 
+      if (!bytes || bytes.length < 64) {
+        throw new Error('Tệp ghi âm quá ngắn hoặc không có dữ liệu âm thanh.');
+      }
+
+      const norm = normalizeAudioMime(rawMime, bytes);
+      blob = new Blob([bytes], { type: norm.mime });
       const url = URL.createObjectURL(blob);
-      loadedAudioUrlCache[recId] = url;
-      return url;
+      const dataUrl = `data:${norm.mime};base64,${rawBase64}`;
+
+      const item = {
+        recId,
+        blob,
+        bytes,
+        base64: rawBase64,
+        mime: norm.mime,
+        ext: norm.ext,
+        url,
+        dataUrl,
+        wavUrl: ''
+      };
+      loadedAudioCache[recId] = item;
+      return item;
+    }
+
+    function attachSafariSafeAudioFallback(audioEl, audioData, statusEl) {
+      if (!audioEl || !audioData) return;
+      let stage = 0; // 0: Blob URL (audio/mpeg) -> 1: Data URL -> 2: Giải mã WebAudio sang WAV chuẩn
+
+      audioEl.addEventListener('error', async () => {
+        if (stage === 0 && audioData.dataUrl) {
+          stage = 1;
+          if (statusEl) statusEl.textContent = 'Đang thử chế độ phát tương thích Safari...';
+          audioEl.src = audioData.dataUrl;
+          audioEl.load();
+          return;
+        }
+        if (stage <= 1 && audioData.bytes) {
+          stage = 2;
+          if (statusEl) statusEl.textContent = 'Đang tự động chuyển sang định dạng WAV tương thích...';
+          try {
+            if (!audioData.wavUrl) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              const ctx = new AudioCtx();
+              const decoded = await decodeAudioCompat(ctx, audioData.bytes.buffer.slice(0));
+              try { ctx.close(); } catch (e) {}
+              const wavBlob = audioBufferToWavBlob(decoded);
+              audioData.wavUrl = URL.createObjectURL(wavBlob);
+            }
+            audioEl.src = audioData.wavUrl;
+            audioEl.load();
+            if (statusEl) statusEl.textContent = 'Đã chuyển sang định dạng tương thích — bấm nút phát để nghe.';
+            return;
+          } catch (decodeErr) {
+            if (statusEl) {
+              statusEl.innerHTML = `<span style="color:var(--danger);">Trình duyệt không giải mã được bản ghi này (${formatBytes(audioData.bytes.length)}). Hãy bấm <strong>Tải về</strong> để nghe bằng trình phát trên máy.</span>`;
+            }
+            return;
+          }
+        }
+        if (statusEl) {
+          statusEl.innerHTML = `<span style="color:var(--danger);">Không thể phát trực tiếp trên trình duyệt này — hãy bấm <strong>Tải về</strong> để mở trên máy.</span>`;
+        }
+      });
+
+      audioEl.addEventListener('canplay', () => {
+        if (statusEl && statusEl.textContent.includes('Đang')) {
+          statusEl.textContent = '';
+        }
+      });
+
+      audioEl.src = audioData.wavUrl || audioData.url;
+      audioEl.load();
+    }
+
+    async function handleSelfPreviewAudioError(recId, audioEl) {
+      const cached = loadedAudioCache[recId];
+      if (!cached || audioEl.dataset.fallbackHandled) return;
+      audioEl.dataset.fallbackHandled = '1';
+      if (cached.dataUrl && audioEl.src !== cached.dataUrl) {
+        audioEl.src = cached.dataUrl;
+        audioEl.load();
+      }
     }
 
     async function deleteRecordingById(recId, studentId, slotKey) {
-      if (loadedAudioUrlCache[recId]) {
-        try { URL.revokeObjectURL(loadedAudioUrlCache[recId]); } catch (e) {}
-        delete loadedAudioUrlCache[recId];
+      if (loadedAudioCache[recId]) {
+        try { if (loadedAudioCache[recId].url) URL.revokeObjectURL(loadedAudioCache[recId].url); } catch (e) {}
+        try { if (loadedAudioCache[recId].wavUrl) URL.revokeObjectURL(loadedAudioCache[recId].wavUrl); } catch (e) {}
+        delete loadedAudioCache[recId];
       }
       delete demoAudioMemoryStore[recId];
 
@@ -1954,7 +2197,7 @@ service cloud.firestore {
           recordedAt: nowIso
         };
 
-        const savedMeta = await uploadRecordingChunked(recId, meta, blob, (pct) => {
+        const { savedMeta, base64 } = await uploadRecordingChunked(recId, meta, blob, (pct) => {
           recState.progressPct = pct;
           const el = document.getElementById('rec-progress-text');
           if (el) el.textContent = `${recState.statusNote} ${pct}%`;
@@ -1963,8 +2206,20 @@ service cloud.firestore {
         if (recState.localPreviewUrl) {
           try { URL.revokeObjectURL(recState.localPreviewUrl); } catch (e) {}
         }
-        recState.localPreviewUrl = URL.createObjectURL(blob);
-        loadedAudioUrlCache[recId] = recState.localPreviewUrl;
+        const bytes = base64ToUint8Array(base64);
+        const url = URL.createObjectURL(blob);
+        recState.localPreviewUrl = url;
+        loadedAudioCache[recId] = {
+          recId,
+          blob,
+          bytes,
+          base64,
+          mime,
+          ext,
+          url,
+          dataUrl: `data:${mime};base64,${base64}`,
+          wavUrl: ''
+        };
 
         if (!st.recordingsMeta) st.recordingsMeta = {};
         st.recordingsMeta[slotKey] = savedMeta;
@@ -1986,8 +2241,8 @@ service cloud.firestore {
       try {
         const btn = document.getElementById('btn-load-self-audio');
         if (btn) { btn.disabled = true; btn.textContent = 'Đang tải âm thanh...'; }
-        const url = await loadRecordingBlob(recId, mime);
-        recState.localPreviewUrl = url;
+        const data = await loadRecordingData(recId, mime);
+        recState.localPreviewUrl = data.wavUrl || data.url;
         render();
       } catch (err) {
         showToast(err.message || 'Không tải được bản ghi âm.');
@@ -2000,19 +2255,26 @@ service cloud.firestore {
       if (!wrap) return;
       wrap.innerHTML = `<div class="section-desc" style="padding:6px 0;">Đang tải tệp âm thanh từ Firebase...</div>`;
       try {
-        const url = await loadRecordingBlob(recId, mime);
+        const data = await loadRecordingData(recId, mime);
         wrap.innerHTML = `
           <div class="audio-player-wrap">
-            <audio id="t-audio-${esc(recId)}" controls autoplay src="${url}"></audio>
+            <audio id="t-audio-${esc(recId)}" controls playsinline preload="auto"></audio>
+            <div id="t-audio-status-${esc(recId)}" class="section-desc" style="font-size:12px; margin-top:4px;"></div>
             <div class="speed-row">
               <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
                 <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Tốc độ:</span>
                 ${[1, 1.25, 1.5].map(sp => `<button type="button" class="speed-btn ${sp === 1 ? 'active' : ''}" onclick="setTeacherAudioSpeed('${esc(recId)}', ${sp}, this)">${sp}x</button>`).join('')}
               </div>
-              <a href="${url}" download="${esc(recId)}.mp3" class="text-link" style="font-size:12.5px;">Tải về (.mp3)</a>
+              <a href="${data.url}" download="${esc(recId)}.${esc(data.ext)}" class="text-link" style="font-size:12.5px;">Tải về (.${esc(data.ext)})</a>
             </div>
           </div>
         `;
+        const audioEl = document.getElementById(`t-audio-${recId}`);
+        const statusEl = document.getElementById(`t-audio-status-${recId}`);
+        attachSafariSafeAudioFallback(audioEl, data, statusEl);
+        if (audioEl) {
+          audioEl.play().catch(() => {});
+        }
       } catch (err) {
         wrap.innerHTML = `<div class="error-msg" style="margin:6px 0 0;">${esc(err.message || 'Không tải được tệp ghi âm.')}</div>`;
       }
@@ -2030,11 +2292,11 @@ service cloud.firestore {
     async function teacherDownloadRecording(recId, mime, ext, studentName, slotKey) {
       try {
         showToast('Đang chuẩn bị tệp tải xuống...');
-        const url = await loadRecordingBlob(recId, mime);
+        const data = await loadRecordingData(recId, mime);
         const safeName = slugifyName(studentName) || 'hoc_vien';
-        const safeExt = (ext || 'mp3').replace(/[^a-z0-9]/gi, '') || 'mp3';
+        const safeExt = (data.ext || ext || 'mp3').replace(/[^a-z0-9]/gi, '') || 'mp3';
         const a = document.createElement('a');
-        a.href = url;
+        a.href = data.url;
         a.download = `${safeName}_${slotKey || recId}.${safeExt}`;
         document.body.appendChild(a);
         a.click();
@@ -2250,17 +2512,30 @@ service cloud.firestore {
     // =========================================================================
     // 5. PEDAGOGICAL ENGINE (CHUNKING, SPACED REPETITION & SESSION PLANNER)
     // =========================================================================
+    function parseTopicQuestions(text) {
+      if (!text) return [];
+      return String(text)
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const cleaned = line.replace(/^(?:câu\s*\d+|cue\s*card\s*\d+|\d+)\s*[.):\-–]\s*/i, '').trim();
+          return cleaned || line;
+        });
+    }
+
     function buildChunksForTopics(topics, section, info) {
       const valid = (topics || []).filter(t => (t.title || '').trim() !== '' && clampNum(t.count, 1, 25) > 0);
       const rawChunks = [];
 
       valid.forEach(t => {
         const count = clampNum(t.count, 1, 25);
-        const start = clampNum(t.startNum, 1, 50);
+        const start = 1;
+        const qLines = parseTopicQuestions(t.questionsText);
         if (count <= info.maxIntact) {
           const items = [];
           for (let q = start; q < start + count; q++) {
-            items.push({ section, topicId: t.id, topicTitle: t.title, qNum: q });
+            items.push({ section, topicId: t.id, topicTitle: t.title, qNum: q, qText: qLines[q - 1] || '' });
           }
           rawChunks.push({
             id: `${section}_${t.id}_full`,
@@ -2276,7 +2551,7 @@ service cloud.firestore {
             const take = rem <= info.maxIntact ? rem : info.splitTarget;
             const items = [];
             for (let q = cursor; q < cursor + take; q++) {
-              items.push({ section, topicId: t.id, topicTitle: t.title, qNum: q });
+              items.push({ section, topicId: t.id, topicTitle: t.title, qNum: q, qText: qLines[q - 1] || '' });
             }
             rawChunks.push({
               id: `${section}_${t.id}_p${partIdx}`,
@@ -2324,12 +2599,15 @@ service cloud.firestore {
         if (parseInt(wkStr, 10) !== week) return;
         const list = (st.topics && st.topics[section]) || [];
         const found = list.find(t => t.id === topicId);
+        const qNum = parseInt(qNumStr, 10) || 1;
+        const qLines = found ? parseTopicQuestions(found.questionsText) : [];
         out.push({
           week,
           section,
           topicId,
           topicTitle: found ? found.title : 'Chủ đề',
-          qNum: parseInt(qNumStr, 10) || 1
+          qNum,
+          qText: qLines[qNum - 1] || ''
         });
       });
       return out;
@@ -2517,11 +2795,116 @@ service cloud.firestore {
     // =========================================================================
     // 6. AUTH & STUDENT WIZARD ACTIONS
     // =========================================================================
+    function toggleTopicDetailEditor(topicId) {
+      appState.openTopicDetails[topicId] = !appState.openTopicDetails[topicId];
+      render();
+    }
+
+    function getTopicObjectByScope(scope, sec, idx, clsId, wk) {
+      if (scope === 'wizard') {
+        return appState.wizardDraft && appState.wizardDraft[sec] && appState.wizardDraft[sec][idx];
+      }
+      if (scope === 'progress') {
+        return appState.student && appState.student.state && appState.student.state.topics &&
+          appState.student.state.topics[sec] && appState.student.state.topics[sec][idx];
+      }
+      if (scope === 'template') {
+        const cls = appState.classes.find(c => c.id === clsId);
+        if (!cls) return null;
+        const tpl = teacherGetTemplateWeekObj(cls, wk);
+        return tpl && tpl[sec] && tpl[sec][idx];
+      }
+      return null;
+    }
+
+    function onTopicQuestionsInput(scope, sec, idx, value, topicId, clsId, wk) {
+      const t = getTopicObjectByScope(scope, sec, idx, clsId, wk);
+      if (!t) return;
+      t.questionsText = value;
+      const lines = parseTopicQuestions(value);
+      const hintEl = document.getElementById(`qhint-${topicId}`);
+      if (hintEl) {
+        hintEl.textContent = lines.length
+          ? `Đã nhập ${lines.length} câu hỏi chi tiết`
+          : 'Tùy chọn — bỏ trống vẫn chia lịch bình thường';
+      }
+      const syncBtn = document.getElementById(`qsync-${topicId}`);
+      if (syncBtn) {
+        if (lines.length > 0 && lines.length !== clampNum(t.count, 1, 25)) {
+          syncBtn.style.display = 'inline-flex';
+          syncBtn.textContent = `Đặt Số câu hỏi = ${Math.min(25, lines.length)}`;
+        } else {
+          syncBtn.style.display = 'none';
+        }
+      }
+    }
+
+    function onTopicQuestionsChange(scope) {
+      if (scope === 'progress' && appState.student && appState.student.state) {
+        appState.student.state.activeSessionPlan = generateActiveSessionPlan(appState.student.state);
+        syncStudent();
+      }
+    }
+
+    function syncTopicCountFromQuestions(scope, sec, idx, clsId, wk) {
+      const t = getTopicObjectByScope(scope, sec, idx, clsId, wk);
+      if (!t) return;
+      const lines = parseTopicQuestions(t.questionsText);
+      if (!lines.length) return;
+      t.count = clampNum(lines.length, 1, 25);
+      if (scope === 'progress' && appState.student && appState.student.state) {
+        appState.student.state.activeSessionPlan = generateActiveSessionPlan(appState.student.state);
+        syncStudent();
+      }
+      render();
+    }
+
+    function renderTopicEditorItem(t, i, opts) {
+      const { scope, sec, placeholder, onTitleInput, onTitleChange, onCountInput, onCountChange, onDelete, clsId, wk } = opts;
+      const lines = parseTopicQuestions(t.questionsText);
+      const isOpen = !!appState.openTopicDetails[t.id];
+      const showSync = lines.length > 0 && lines.length !== clampNum(t.count, 1, 25);
+      const clsArg = clsId ? `'${esc(clsId)}'` : 'null';
+      const wkArg = wk ? wk : 0;
+
+      return `
+        <div class="topic-item-block">
+          <div class="topic-2col-row">
+            <input type="text" class="input" value="${esc(t.title)}" placeholder="${esc(placeholder || 'VD: Hometown')}" oninput="${onTitleInput}" ${onTitleChange ? `onchange="${onTitleChange}"` : ''} />
+            <input type="number" min="1" max="25" class="input tabular" value="${t.count}" ${onCountInput ? `oninput="${onCountInput}"` : ''} ${onCountChange ? `onchange="${onCountChange}"` : ''} />
+            <button type="button" class="btn-icon" onclick="${onDelete}" aria-label="Xóa chủ đề">&times;</button>
+          </div>
+          <div class="topic-detail-toggle-row">
+            <button type="button" class="text-link" style="font-size:12.5px; color:${lines.length ? 'var(--teal)' : 'var(--text-muted)'};" onclick="toggleTopicDetailEditor('${esc(t.id)}')">
+              ${isOpen
+                ? '▴ Ẩn khung nhập câu hỏi chi tiết'
+                : (lines.length
+                  ? `▾ Xem / sửa câu hỏi chi tiết (đã nhập ${lines.length} câu)`
+                  : '+ Nhập câu hỏi chi tiết (tùy chọn)')}
+            </button>
+          </div>
+          ${isOpen ? `
+            <div class="topic-detail-box">
+              <textarea class="topic-detail-textarea" placeholder="Mỗi dòng 1 câu hỏi (tùy chọn — bỏ trống vẫn học bình thường)&#10;VD:&#10;1. Where is your hometown?&#10;2. What do you like most about it?" oninput="onTopicQuestionsInput('${scope}', '${sec}', ${i}, this.value, '${esc(t.id)}', ${clsArg}, ${wkArg})" onchange="onTopicQuestionsChange('${scope}')">${esc(t.questionsText || '')}</textarea>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                <span id="qhint-${esc(t.id)}" class="section-desc" style="font-size:12px;">
+                  ${lines.length ? `Đã nhập ${lines.length} câu hỏi chi tiết` : 'Tùy chọn — bỏ trống vẫn chia lịch bình thường'}
+                </span>
+                <button id="qsync-${esc(t.id)}" type="button" class="btn btn-sm" style="min-height:30px; padding:3px 10px; font-size:12px; display:${showSync ? 'inline-flex' : 'none'};" onclick="syncTopicCountFromQuestions('${scope}', '${sec}', ${i}, ${clsArg}, ${wkArg})">
+                  Đặt Số câu hỏi = ${Math.min(25, lines.length)}
+                </button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
     function initWizardDraftFromState(st) {
       appState.wizardStep = 0;
       const existingPrep = (st.topics && st.topics.prep && st.topics.prep.length)
         ? JSON.parse(JSON.stringify(st.topics.prep))
-        : [{ id: genId('p'), title: '', count: 5, startNum: 1 }];
+        : [{ id: genId('p'), title: '', count: 5, questionsText: '' }];
       const existingHw = (st.topics && st.topics.hw && st.topics.hw.length)
         ? JSON.parse(JSON.stringify(st.topics.hw))
         : [];
@@ -2686,9 +3069,9 @@ service cloud.firestore {
       const cls = appState.classes.find(c => c.id === stu.classId);
       const tpl = cls && cls.weeklyTemplates && cls.weeklyTemplates[String(d.currentWeek)];
       if (!tpl) { showToast('Tuần này chưa có đề mẫu từ giáo viên.'); return; }
-      d.prep = (tpl.prepTopics || []).map(t => ({ id: genId('p'), title: t.title, count: clampNum(t.count, 1, 25), startNum: clampNum(t.startNum, 1, 50) }));
-      d.hw = (tpl.hwTopics || []).map(t => ({ id: genId('h'), title: t.title, count: clampNum(t.count, 1, 25), startNum: clampNum(t.startNum, 1, 50) }));
-      if (!d.prep.length) d.prep.push({ id: genId('p'), title: '', count: 5, startNum: 1 });
+      d.prep = (tpl.prepTopics || []).map(t => ({ id: genId('p'), title: t.title, count: clampNum(t.count, 1, 25), questionsText: t.questionsText || '' }));
+      d.hw = (tpl.hwTopics || []).map(t => ({ id: genId('h'), title: t.title, count: clampNum(t.count, 1, 25), questionsText: t.questionsText || '' }));
+      if (!d.prep.length) d.prep.push({ id: genId('p'), title: '', count: 5, questionsText: '' });
       showToast(`Đã điền đề mẫu Tuần ${d.currentWeek} — bạn có thể chỉnh lại số câu còn lại.`);
       render();
     }
@@ -3197,7 +3580,8 @@ service cloud.firestore {
                   </div>
                 </div>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-primary btn-sm" onclick="teacherLoadAndPlayRecording('${esc(r.recId)}', '${esc(r.mime || 'audio/mp3')}')">Nghe ghi âm</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="teacherLoadAndPlayRecording('${esc(r.recId)}', '${esc(r.mime || 'audio/mpeg')}')">Nghe ghi âm</button>
+                  <button type="button" class="btn btn-sm" onclick="teacherDownloadRecording('${esc(r.recId)}', '${esc(r.mime || 'audio/mpeg')}', '${esc(r.ext || 'mp3')}', '${esc(s.name)}', '${esc(r.slotKey)}')">Tải về</button>
                   <button type="button" class="btn btn-sm btn-danger-ghost" onclick="teacherDeleteRecordingFromModal('${esc(r.recId)}', '${esc(s.id)}', '${esc(r.slotKey)}')">Xóa file</button>
                 </div>
               </div>
@@ -3384,25 +3768,24 @@ service cloud.firestore {
           </div>
           <h2 class="wizard-question">Nhập chủ đề bài tập trên lớp</h2>
           <p class="section-desc" style="margin-bottom:14px;">
-            Nếu đã làm trước một phần, chỉ cần nhập <strong>Số câu hỏi còn lại</strong> và <strong>Từ câu hỏi số</strong> (VD: có 15 câu, đã làm 5 câu đầu, còn 6 câu tiếp theo → nhập Số câu hỏi: <strong>6</strong>, Từ câu hỏi số: <strong>6</strong>).
+            Nếu đã làm trước một phần, bạn chỉ cần nhập <strong>Số câu hỏi còn lại</strong>. Bạn cũng có thể mở mục <strong>Nhập câu hỏi chi tiết (tùy chọn)</strong> bên dưới mỗi chủ đề để tiện xem khi luyện nói.
           </p>
 
-          <div class="topic-3col-header">
+          <div class="topic-2col-header">
             <div>Tên chủ đề</div>
             <div>Số câu hỏi</div>
-            <div>Từ câu hỏi số</div>
             <div></div>
           </div>
-          ${d.prep.map((t, i) => `
-            <div class="topic-3col-row">
-              <input type="text" class="input" value="${esc(t.title)}" placeholder="VD: Hometown" oninput="appState.wizardDraft.prep[${i}].title=this.value" />
-              <input type="number" min="1" max="25" class="input tabular" value="${t.count}" oninput="appState.wizardDraft.prep[${i}].count=clampNum(this.value,1,25)" />
-              <input type="number" min="1" max="50" class="input tabular" value="${t.startNum || 1}" oninput="appState.wizardDraft.prep[${i}].startNum=clampNum(this.value,1,50)" />
-              <button type="button" class="btn-icon" onclick="appState.wizardDraft.prep.splice(${i},1); if(!appState.wizardDraft.prep.length) appState.wizardDraft.prep.push({id:genId('p'),title:'',count:5,startNum:1}); render();">&times;</button>
-            </div>
-          `).join('')}
+          ${d.prep.map((t, i) => renderTopicEditorItem(t, i, {
+            scope: 'wizard',
+            sec: 'prep',
+            placeholder: 'VD: Hometown',
+            onTitleInput: `appState.wizardDraft.prep[${i}].title=this.value`,
+            onCountInput: `appState.wizardDraft.prep[${i}].count=clampNum(this.value,1,25)`,
+            onDelete: `appState.wizardDraft.prep.splice(${i},1); if(!appState.wizardDraft.prep.length) appState.wizardDraft.prep.push({id:genId('p'),title:'',count:5,questionsText:''}); render();`
+          })).join('')}
 
-          <button type="button" class="btn btn-sm" style="margin-top:4px;" onclick="appState.wizardDraft.prep.push({id:genId('p'),title:'',count:5,startNum:1}); render();">+ Thêm chủ đề</button>
+          <button type="button" class="btn btn-sm" style="margin-top:4px;" onclick="appState.wizardDraft.prep.push({id:genId('p'),title:'',count:5,questionsText:''}); render();">+ Thêm chủ đề</button>
 
           <div class="wizard-footer">
             <button type="button" class="btn" onclick="wizardBack()">← Quay lại</button>
@@ -3417,23 +3800,22 @@ service cloud.firestore {
           </p>
 
           ${d.hw.length ? `
-            <div class="topic-3col-header">
+            <div class="topic-2col-header">
               <div>Tên chủ đề</div>
               <div>Số câu hỏi</div>
-              <div>Từ câu hỏi số</div>
               <div></div>
             </div>
-            ${d.hw.map((t, i) => `
-              <div class="topic-3col-row">
-                <input type="text" class="input" value="${esc(t.title)}" placeholder="VD: Hobbies" oninput="appState.wizardDraft.hw[${i}].title=this.value" />
-                <input type="number" min="1" max="25" class="input tabular" value="${t.count}" oninput="appState.wizardDraft.hw[${i}].count=clampNum(this.value,1,25)" />
-                <input type="number" min="1" max="50" class="input tabular" value="${t.startNum || 1}" oninput="appState.wizardDraft.hw[${i}].startNum=clampNum(this.value,1,50)" />
-                <button type="button" class="btn-icon" onclick="appState.wizardDraft.hw.splice(${i},1); render();">&times;</button>
-              </div>
-            `).join('')}
+            ${d.hw.map((t, i) => renderTopicEditorItem(t, i, {
+              scope: 'wizard',
+              sec: 'hw',
+              placeholder: 'VD: Hobbies',
+              onTitleInput: `appState.wizardDraft.hw[${i}].title=this.value`,
+              onCountInput: `appState.wizardDraft.hw[${i}].count=clampNum(this.value,1,25)`,
+              onDelete: `appState.wizardDraft.hw.splice(${i},1); render();`
+            })).join('')}
           ` : `<div class="group-row" style="margin-bottom:12px;"><span class="section-desc">Chưa thêm chủ đề bài về nhà nào.</span></div>`}
 
-          <button type="button" class="btn btn-sm" onclick="appState.wizardDraft.hw.push({id:genId('h'),title:'',count:4,startNum:1}); render();">+ Thêm chủ đề bài về nhà</button>
+          <button type="button" class="btn btn-sm" onclick="appState.wizardDraft.hw.push({id:genId('h'),title:'',count:4,questionsText:''}); render();">+ Thêm chủ đề bài về nhà</button>
 
           <div class="wizard-footer">
             <button type="button" class="btn" onclick="wizardBack()">← Quay lại</button>
@@ -3688,6 +4070,8 @@ service cloud.firestore {
       setObj.blocks.forEach((b, idx) => {
         const isOpenWeak = !!appState.openWeakBlocks[b.id];
         const weakCountInBlock = (b.items || []).filter(it => st.weakQuestions && st.weakQuestions[`${plan.week}::${it.section}::${it.topicId}::${it.qNum}`]).length;
+        const detailedItems = (b.items || []).filter(it => (it.qText || '').trim() !== '');
+        const uniqueTopicsInDetail = new Set(detailedItems.map(it => it.topicTitle)).size;
 
         html += `
           <article class="exercise-card ${b.done ? 'is-done' : ''}">
@@ -3708,6 +4092,24 @@ service cloud.firestore {
                 </div>
                 <div class="exercise-title">${esc(b.title)}</div>
                 <p class="section-desc">${esc(b.note)}</p>
+
+                ${detailedItems.length ? `
+                  <div class="question-detail-list">
+                    ${detailedItems.map(it => {
+                      const wKey = `${plan.week}::${it.section}::${it.topicId}::${it.qNum}`;
+                      const isWeak = !!(st.weakQuestions && st.weakQuestions[wKey]);
+                      const badgeText = uniqueTopicsInDetail > 1
+                        ? `${it.topicTitle} · ${info.unit} ${it.qNum}`
+                        : `${info.unit} ${it.qNum}`;
+                      return `
+                        <div class="question-detail-item ${isWeak ? 'is-weak-item' : ''}">
+                          <span class="q-num-badge">${esc(badgeText)}</span>
+                          <span>${esc(it.qText)}</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                ` : ''}
 
                 ${isOpenWeak && b.items && b.items.length ? `
                   <div class="weak-drawer">
@@ -3754,11 +4156,11 @@ service cloud.firestore {
           </p>
           ${recState.localPreviewUrl ? `
             <div class="audio-player-wrap" style="margin-bottom:12px;">
-              <audio controls src="${recState.localPreviewUrl}"></audio>
+              <audio controls playsinline preload="auto" src="${recState.localPreviewUrl}" onerror="handleSelfPreviewAudioError('${esc(savedRec.recId)}', this)"></audio>
             </div>
           ` : `
             <div style="margin-bottom:12px;">
-              <button id="btn-load-self-audio" type="button" class="btn btn-sm" onclick="loadStudentSelfPreviewAudio('${esc(savedRec.recId)}', '${esc(savedRec.mime || 'audio/mp3')}')">Nghe lại bản đã lưu</button>
+              <button id="btn-load-self-audio" type="button" class="btn btn-sm" onclick="loadStudentSelfPreviewAudio('${esc(savedRec.recId)}', '${esc(savedRec.mime || 'audio/mpeg')}')">Nghe lại bản đã lưu</button>
             </div>
           `}
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -3914,14 +4316,15 @@ service cloud.firestore {
       const setsDoneCount = Object.keys(st.setsDone || {}).filter(k => st.setsDone[k]).length;
       const weakItems = getWeakItemsForWeek(st);
 
-      const renderEditList = (sec, arr) => arr.length ? arr.map((t, i) => `
-        <div class="topic-3col-row">
-          <input type="text" class="input" value="${esc(t.title)}" oninput="appState.student.state.topics.${sec}[${i}].title=this.value;" onchange="appState.student.state.activeSessionPlan=generateActiveSessionPlan(appState.student.state); syncStudent();" />
-          <input type="number" min="1" max="25" class="input tabular" value="${t.count}" onchange="appState.student.state.topics.${sec}[${i}].count=clampNum(this.value,1,25); appState.student.state.activeSessionPlan=generateActiveSessionPlan(appState.student.state); syncStudent(); render();" />
-          <input type="number" min="1" max="50" class="input tabular" value="${t.startNum || 1}" onchange="appState.student.state.topics.${sec}[${i}].startNum=clampNum(this.value,1,50); appState.student.state.activeSessionPlan=generateActiveSessionPlan(appState.student.state); syncStudent(); render();" />
-          <button type="button" class="btn-icon" onclick="appState.student.state.topics.${sec}.splice(${i},1); appState.student.state.activeSessionPlan=generateActiveSessionPlan(appState.student.state); syncStudent(); render();">&times;</button>
-        </div>
-      `).join('') : `<p class="section-desc" style="margin-bottom:8px;">Chưa có chủ đề nào.</p>`;
+      const renderEditList = (sec, arr) => arr.length ? arr.map((t, i) => renderTopicEditorItem(t, i, {
+        scope: 'progress',
+        sec,
+        placeholder: sec === 'prep' ? 'VD: Hometown' : 'VD: Hobbies',
+        onTitleInput: `appState.student.state.topics.${sec}[${i}].title=this.value;`,
+        onTitleChange: `appState.student.state.activeSessionPlan=generateActiveSessionPlan(appState.student.state); syncStudent();`,
+        onCountChange: `appState.student.state.topics.${sec}[${i}].count=clampNum(this.value,1,25); appState.student.state.activeSessionPlan=generateActiveSessionPlan(appState.student.state); syncStudent(); render();`,
+        onDelete: `appState.student.state.topics.${sec}.splice(${i},1); appState.student.state.activeSessionPlan=generateActiveSessionPlan(appState.student.state); syncStudent(); render();`
+      })).join('') : `<p class="section-desc" style="margin-bottom:8px;">Chưa có chủ đề nào.</p>`;
 
       return `
         <div class="kpi-grid cols-3">
@@ -3964,6 +4367,29 @@ service cloud.firestore {
               `;
             }).join('')}
           </div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title" style="margin-bottom:4px;">Danh sách đề tuần ${st.currentWeek}</h2>
+          <p class="section-desc" style="margin-bottom:14px;">Bạn có thể cập nhật lại tên chủ đề, <strong>Số câu hỏi</strong> hoặc thêm <strong>Câu hỏi chi tiết (tùy chọn)</strong> bất cứ lúc nào.</p>
+
+          <div style="font-size:13px; font-weight:700; margin-bottom:8px; color:var(--teal);">1. Bài tập chuẩn bị trên lớp</div>
+          <div class="topic-2col-header">
+            <div>Tên chủ đề</div>
+            <div>Số câu hỏi</div>
+            <div></div>
+          </div>
+          ${renderEditList('prep', st.topics.prep || [])}
+          <button type="button" class="btn btn-sm" style="margin-bottom:18px;" onclick="appState.student.state.topics.prep.push({id:genId('p'),title:'',count:5,questionsText:''}); render();">+ Thêm chủ đề trên lớp</button>
+
+          <div style="font-size:13px; font-weight:700; margin-bottom:8px; color:var(--blue);">2. Bài tập về nhà (Chủ đề mới)</div>
+          <div class="topic-2col-header">
+            <div>Tên chủ đề</div>
+            <div>Số câu hỏi</div>
+            <div></div>
+          </div>
+          ${renderEditList('hw', st.topics.hw || [])}
+          <button type="button" class="btn btn-sm" onclick="appState.student.state.topics.hw.push({id:genId('h'),title:'',count:4,questionsText:''}); render();">+ Thêm chủ đề về nhà</button>
         </section>
 
         <section class="card">
@@ -4058,8 +4484,8 @@ service cloud.firestore {
           </div>
 
           <div style="margin-bottom:12px;">
-            <strong style="font-size:14px;">1. Chỉ nhập số câu hỏi còn lại nếu đã làm trước</strong>
-            <p class="section-desc">VD: Chủ đề có 15 câu, em đã làm 5 câu đầu và còn 6 câu tiếp theo → nhập <strong>Số câu hỏi: 6</strong> và <strong>Từ câu hỏi số: 6</strong> để hệ thống chia đúng từ Câu 6–11.</p>
+            <strong style="font-size:14px;">1. Nhập số câu còn lại &amp; câu hỏi chi tiết (tùy chọn)</strong>
+            <p class="section-desc">Nếu đã làm trước một phần bài tập, em chỉ cần nhập số câu hỏi còn lại. Em cũng có thể mở mục <strong>Nhập câu hỏi chi tiết (tùy chọn)</strong> dưới mỗi chủ đề (mỗi dòng 1 câu) để đề hiện sẵn ngay trong phiên học.</p>
           </div>
           <div style="margin-bottom:12px;">
             <strong style="font-size:14px;">2. Đánh dấu câu vấp ngay khi luyện</strong>
@@ -4275,14 +4701,16 @@ service cloud.firestore {
       const tpl = teacherGetTemplateWeekObj(cls, w);
       const info = getPartInfo(w);
 
-      const renderTplRows = (field, arr) => arr.length ? arr.map((t, i) => `
-        <div class="topic-3col-row">
-          <input type="text" class="input" value="${esc(t.title)}" oninput="appState.classes.find(x=>x.id==='${esc(cls.id)}').weeklyTemplates['${w}'].${field}[${i}].title=this.value" />
-          <input type="number" min="1" max="25" class="input tabular" value="${t.count}" oninput="appState.classes.find(x=>x.id==='${esc(cls.id)}').weeklyTemplates['${w}'].${field}[${i}].count=clampNum(this.value,1,25)" />
-          <input type="number" min="1" max="50" class="input tabular" value="${t.startNum || 1}" oninput="appState.classes.find(x=>x.id==='${esc(cls.id)}').weeklyTemplates['${w}'].${field}[${i}].startNum=clampNum(this.value,1,50)" />
-          <button type="button" class="btn-icon" onclick="appState.classes.find(x=>x.id==='${esc(cls.id)}').weeklyTemplates['${w}'].${field}.splice(${i},1); render();">&times;</button>
-        </div>
-      `).join('') : `<p class="section-desc" style="margin-bottom:8px;">Chưa có chủ đề mẫu.</p>`;
+      const renderTplRows = (field, arr) => arr.length ? arr.map((t, i) => renderTopicEditorItem(t, i, {
+        scope: 'template',
+        sec: field,
+        clsId: cls.id,
+        wk: w,
+        placeholder: field === 'prepTopics' ? 'VD: Hometown' : 'VD: Hobbies',
+        onTitleInput: `appState.classes.find(x=>x.id==='${esc(cls.id)}').weeklyTemplates['${w}'].${field}[${i}].title=this.value`,
+        onCountInput: `appState.classes.find(x=>x.id==='${esc(cls.id)}').weeklyTemplates['${w}'].${field}[${i}].count=clampNum(this.value,1,25)`,
+        onDelete: `appState.classes.find(x=>x.id==='${esc(cls.id)}').weeklyTemplates['${w}'].${field}.splice(${i},1); render();`
+      })).join('') : `<p class="section-desc" style="margin-bottom:8px;">Chưa có chủ đề mẫu.</p>`;
 
       return `
         <section class="card">
@@ -4299,14 +4727,14 @@ service cloud.firestore {
           </div>
 
           <div style="font-size:13px; font-weight:700; color:var(--teal); margin-bottom:8px;">1. Bài tập trên lớp (${info.label})</div>
-          <div class="topic-3col-header"><div>Tên chủ đề</div><div>Số câu hỏi</div><div>Từ câu hỏi số</div><div></div></div>
+          <div class="topic-2col-header"><div>Tên chủ đề</div><div>Số câu hỏi</div><div></div></div>
           ${renderTplRows('prepTopics', tpl.prepTopics)}
-          <button type="button" class="btn btn-sm" style="margin-bottom:18px;" onclick="teacherGetTemplateWeekObj(appState.classes.find(x=>x.id==='${esc(cls.id)}'), ${w}).prepTopics.push({id:genId('tp'),title:'',count:5,startNum:1}); render();">+ Thêm chủ đề trên lớp</button>
+          <button type="button" class="btn btn-sm" style="margin-bottom:18px;" onclick="teacherGetTemplateWeekObj(appState.classes.find(x=>x.id==='${esc(cls.id)}'), ${w}).prepTopics.push({id:genId('tp'),title:'',count:5,questionsText:''}); render();">+ Thêm chủ đề trên lớp</button>
 
           <div style="font-size:13px; font-weight:700; color:var(--blue); margin-bottom:8px;">2. Bài tập về nhà</div>
-          <div class="topic-3col-header"><div>Tên chủ đề</div><div>Số câu hỏi</div><div>Từ câu hỏi số</div><div></div></div>
+          <div class="topic-2col-header"><div>Tên chủ đề</div><div>Số câu hỏi</div><div></div></div>
           ${renderTplRows('hwTopics', tpl.hwTopics)}
-          <button type="button" class="btn btn-sm" onclick="teacherGetTemplateWeekObj(appState.classes.find(x=>x.id==='${esc(cls.id)}'), ${w}).hwTopics.push({id:genId('th'),title:'',count:4,startNum:1}); render();">+ Thêm chủ đề về nhà</button>
+          <button type="button" class="btn btn-sm" onclick="teacherGetTemplateWeekObj(appState.classes.find(x=>x.id==='${esc(cls.id)}'), ${w}).hwTopics.push({id:genId('th'),title:'',count:4,questionsText:''}); render();">+ Thêm chủ đề về nhà</button>
 
           <div style="margin-top:20px; padding-top:14px; border-top:1px solid var(--border);">
             <button type="button" class="btn btn-primary" onclick="teacherSaveTemplateWeek()">Lưu đề mẫu Tuần ${w} lên Firebase</button>
